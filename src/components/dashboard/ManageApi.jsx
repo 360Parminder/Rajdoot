@@ -39,7 +39,7 @@ const ManageApi = () => {
   };
 
   return (
-    <div className="p-6 bg-slate-50 dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100 min-h-screen rounded-2xl">
+    <div className="p-6 bg-white dark:bg-[#070c18] text-slate-900 dark:text-slate-100 min-h-screen rounded-2xl">
       <AnimatePresence>
         {messageCard && (
           <MessageCard
@@ -147,7 +147,7 @@ const ManageApi = () => {
                         <motion.button
                           whileHover={{ scale: 1.05 }}
                           whileTap={{ scale: 0.95 }}
-                          className="p-2 bg-orange-100 dark:bg-orange-950/40 hover:bg-orange-200 dark:hover:bg-orange-900/40 text-orange-600 dark:text-orange-400 border border-orange-200 dark:border-orange-800/40 rounded-lg transition-colors"
+                          className="p-2 bg-sky-50 dark:bg-sky-950/40 hover:bg-sky-100 dark:hover:bg-sky-900/40 text-sky-600 dark:text-sky-400 border border-sky-200 dark:border-sky-800/40 rounded-lg transition-colors cursor-pointer"
                           onClick={() => {/* Add update functionality */}}
                         >
                           <RefreshIcon size={16} />

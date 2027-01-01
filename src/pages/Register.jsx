@@ -4,7 +4,7 @@ import { motion } from 'motion/react';
 import { useAuth } from '../hooks/useAuth';
 import MessageCard from '../components/Card/MessageCard';
 import { ViewIcon, ViewOffIcon } from 'hugeicons-react';
-import icon from '../assets/image/icon.png';
+import RajdootLogo from '../components/Common/RajdootLogo';
 
 const Register = () => {
   const { register, googleLogin, loading } = useAuth();
@@ -63,7 +63,10 @@ const Register = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-[#FAFAFA] dark:bg-neutral-950 text-neutral-900 dark:text-neutral-100 py-12 px-4 sm:px-6 lg:px-8 font-['Inter']">
+    <div className="min-h-screen flex flex-col items-center justify-center bg-[#F5F7FB] dark:bg-[#050C20] text-slate-900 dark:text-slate-100 py-12 px-4 sm:px-6 lg:px-8 font-sans relative overflow-hidden">
+      {/* Subtle Sky Aura Backdrop */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-gradient-to-tr from-sky-500/15 via-blue-600/10 to-sky-400/20 blur-[120px] rounded-full pointer-events-none -z-0" />
+
       {message && (
         <MessageCard
           title={message.title}
@@ -77,19 +80,18 @@ const Register = () => {
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4 }}
-        className="w-full max-w-[400px] space-y-8"
+        className="w-full max-w-[400px] space-y-8 relative z-10"
       >
         <div className="flex flex-col items-center text-center">
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-2.5 mb-6">
-             <img src={icon} alt="Rajdoot Logo" className="w-8 h-8 object-contain" />
-             <span className="text-2xl font-bold tracking-tight text-neutral-800 dark:text-neutral-100">Rajdoot</span>
+          <Link to="/" className="mb-6 outline-none">
+            <RajdootLogo size="lg" />
           </Link>
           
-          <h2 className="text-2xl font-semibold text-neutral-800 dark:text-neutral-100 tracking-tight mb-2">
+          <h2 className="text-2xl font-bold text-slate-900 dark:text-white tracking-tight mb-2">
             Create an account
           </h2>
-          <p className="text-[15px] text-neutral-500 dark:text-neutral-400">
+          <p className="text-[14px] text-slate-500 dark:text-slate-400">
             Enter your details below to get started
           </p>
         </div>
@@ -98,7 +100,7 @@ const Register = () => {
           <motion.div
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
-            className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 text-red-600 dark:text-red-400 px-4 py-3 rounded-lg text-sm"
+            className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 text-red-600 dark:text-red-400 px-4 py-3 rounded-xl text-sm"
           >
             {error}
           </motion.div>
@@ -108,7 +110,7 @@ const Register = () => {
           <button
             type="button"
             onClick={handleGoogleLogin}
-            className="w-full flex items-center justify-center gap-2 bg-white dark:bg-neutral-900 hover:bg-neutral-50 dark:hover:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 text-neutral-700 dark:text-neutral-200 py-2.5 px-4 rounded-md text-sm font-medium transition-colors shadow-sm"
+            className="w-full flex items-center justify-center gap-2 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 py-2.5 px-4 rounded-xl text-sm font-medium transition-colors shadow-xs"
           >
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="16px" height="16px">
               <path fill="#FFC107" d="M43.611,20.083H42V20H24v8h11.303c-1.649,4.657-6.08,8-11.303,8c-6.627,0-12-5.373-12-12c0-6.627,5.373-12,12-12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C12.955,4,4,12.955,4,24c0,11.045,8.955,20,20,20c11.045,0,20-8.955,20-20C44,22.659,43.862,21.35,43.611,20.083z"/>
@@ -218,15 +220,15 @@ const Register = () => {
               checked={agreeTerms}
               onChange={(e) => setAgreeTerms(e.target.checked)}
               required
-              className="h-4 w-4 rounded border-neutral-300 text-[#F05B43] focus:ring-[#F05B43] accent-[#F05B43] cursor-pointer"
+              className="h-4 w-4 rounded border-slate-300 text-sky-500 focus:ring-sky-500 accent-sky-500 cursor-pointer"
             />
-            <label htmlFor="terms" className="ml-2 block text-xs text-neutral-600 dark:text-neutral-400 cursor-pointer select-none">
+            <label htmlFor="terms" className="ml-2 block text-xs text-slate-600 dark:text-slate-400 cursor-pointer select-none">
               I agree to the{' '}
-              <Link to="/terms-of-service" className="text-blue-600 dark:text-blue-400 hover:underline">
+              <Link to="/terms-of-service" className="text-sky-600 dark:text-sky-400 hover:underline">
                 Terms of Service
               </Link>{' '}
               and{' '}
-              <Link to="/privacy-policy" className="text-blue-600 dark:text-blue-400 hover:underline">
+              <Link to="/privacy-policy" className="text-sky-600 dark:text-sky-400 hover:underline">
                 Privacy Policy
               </Link>
             </label>
@@ -237,7 +239,7 @@ const Register = () => {
             whileTap={{ scale: 0.99 }}
             type="submit"
             disabled={loading}
-            className="w-full bg-[#F05B43] hover:bg-[#E04D36] text-white rounded-md py-2.5 text-[15px] font-medium transition-colors shadow-sm disabled:opacity-70 flex justify-center items-center"
+            className="w-full bg-gradient-to-r from-sky-500 via-sky-500 to-sky-600 hover:from-sky-400 hover:to-sky-500 text-white rounded-xl py-3 text-[15px] font-semibold transition-all shadow-lg shadow-sky-500/25 disabled:opacity-70 flex justify-center items-center cursor-pointer"
           >
             {loading ? (
               <div className="flex items-center">
@@ -253,11 +255,11 @@ const Register = () => {
           </motion.button>
         </form>
 
-        <p className="text-center text-[14px] text-neutral-500 dark:text-neutral-400 pt-2">
+        <p className="text-center text-[14px] text-slate-500 dark:text-slate-400 pt-2">
           Already have an account?{' '}
           <Link
             to="/login"
-            className="font-medium text-neutral-700 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white"
+            className="font-semibold text-sky-600 dark:text-sky-400 hover:text-sky-500 transition-colors"
           >
             Log in
           </Link>

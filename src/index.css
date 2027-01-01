@@ -1,13 +1,18 @@
 @import "tailwindcss";
+@import "./styles/landing.css";
 
 @variant dark (&:where(.dark, .dark *));
+
+html {
+    color-scheme: light;
+}
 
 input:-webkit-autofill,
 input:-webkit-autofill:hover,
 input:-webkit-autofill:focus,
 input:-webkit-autofill:active {
     transition: background-color 5000000s ease-in-out 0s;
-    -webkit-text-fill-color: #fff !important;
+    -webkit-text-fill-color: currentColor !important;
 }
 
 ::-webkit-scrollbar {
@@ -21,12 +26,12 @@ input:-webkit-autofill:active {
 }
 
 ::-webkit-scrollbar-thumb {
-    background-color: rgba(156, 163, 175, 0.5); /* neutral-400 with opacity */
+    background-color: rgba(56, 189, 248, 0.35);
     border-radius: 10px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-    background-color: rgba(156, 163, 175, 0.8);
+    background-color: rgba(14, 165, 233, 0.65);
 }
 
 ::-webkit-scrollbar-button {
@@ -34,14 +39,13 @@ input:-webkit-autofill:active {
 }
 
 body {
-    font-family: 'Nunito', sans-serif;
-    background-color: #f3f4f6;
-    color: #18181b;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #F5F7FB;
+    color: #0f172a;
     transition: background-color 0.25s ease-in-out, color 0.25s ease-in-out;
 }
 
-html.dark body,
-body.dark {
-    background-color: #09090b;
-    color: #ffffff;
+:focus-visible {
+    outline: 2px solid #1642B8;
+    outline-offset: 2px;
 }

@@ -27,7 +27,7 @@ const sendRajdootMessage = async (content, recipient) => {
     const apiId = 'YOUR_API_ID_FROM_DASHBOARD';
     const apiKey = 'YOUR_API_KEY_FROM_DASHBOARD';
     
-    const response = await fetch('https://api.rajdoot.wtf/message', {
+    const response = await fetch('https://api.rajdoot.com/message', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -106,7 +106,7 @@ export const GettingStartedSection = () => {
         <p className="text-neutral-700 dark:text-neutral-300 mb-4">
           Use the API to send a message:
         </p>
-        <CodeBlock code={`POST https://api.rajdoot.wtf/message
+        <CodeBlock code={`POST https://api.rajdoot.com/message
 
 Headers:
 - x-api-id: your_api_id
@@ -120,9 +120,9 @@ Body:
 
         <div className="mt-6">
           <motion.button
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            className="px-4 py-2 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-lg font-semibold hover:shadow-lg hover:shadow-blue-500/20 transition-shadow inline-flex items-center"
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            className="px-4 py-2 bg-gradient-to-r from-sky-500 to-sky-600 hover:from-sky-400 hover:to-sky-500 text-white rounded-xl font-semibold shadow-xs hover:shadow-sky-500/20 transition-all inline-flex items-center text-sm"
           >
             Try It Out
             <ArrowRight01Icon className="ml-2 w-4 h-4" />
@@ -194,9 +194,9 @@ export const DefaultSection = ({ title }) => (
         </p>
         <Link to="/contact">
           <motion.button
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            className="px-4 py-2 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-lg font-semibold hover:shadow-lg hover:shadow-blue-500/20 transition-shadow inline-flex items-center"
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            className="px-4 py-2 bg-gradient-to-r from-sky-500 to-sky-600 hover:from-sky-400 hover:to-sky-500 text-white rounded-xl font-semibold shadow-xs hover:shadow-sky-500/20 transition-all inline-flex items-center text-sm"
           >
             Contact Support
             <ArrowRight01Icon className="ml-2 w-4 h-4" />

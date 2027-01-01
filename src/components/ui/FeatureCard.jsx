@@ -5,26 +5,27 @@ const FeatureCard = ({
   icon, 
   title, 
   description, 
-  color = "blue",
+  color = "sky",
   className = "",
   onClick,
   delay = 0
 }) => {
   const getColorClasses = (color) => {
     const colors = {
-      blue: "bg-blue-500/10 text-blue-500",
-      yellow: "bg-yellow-500/10 text-yellow-500",
-      green: "bg-green-500/10 text-green-500",
-      purple: "bg-purple-500/10 text-purple-500",
+      blue: "bg-sky-500/10 text-sky-500",
+      sky: "bg-sky-500/10 text-sky-500",
+      yellow: "bg-amber-500/10 text-amber-500",
+      green: "bg-emerald-500/10 text-emerald-500",
+      purple: "bg-sky-500/10 text-sky-400",
       pink: "bg-pink-500/10 text-pink-500",
-      indigo: "bg-indigo-500/10 text-indigo-500",
+      indigo: "bg-sky-600/10 text-sky-500",
       red: "bg-red-500/10 text-red-500",
-      orange: "bg-orange-500/10 text-orange-500",
+      orange: "bg-sky-500/10 text-sky-500",
       teal: "bg-teal-500/10 text-teal-500",
       cyan: "bg-cyan-500/10 text-cyan-500",
-      gray: "bg-gray-500/10 text-gray-500"
+      gray: "bg-slate-500/10 text-slate-500"
     };
-    return colors[color] || colors.blue;
+    return colors[color] || colors.sky;
   };
 
   return (
@@ -33,8 +34,8 @@ const FeatureCard = ({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.5, delay }}
-      className={`bg-neutral-200/50   backdrop-blur-sm rounded-xl p-6 border border-neutral-200   transition-colors ${className} shadow-2xl`}
-      whilehover={{ y: -5 }}
+      className={`bg-white dark:bg-[#070c18] backdrop-blur-sm rounded-2xl p-6 border border-slate-200 dark:border-slate-800 transition-colors ${className} shadow-sm`}
+      whileHover={{ y: -5 }}
       onClick={onClick}
     >
       {icon && (

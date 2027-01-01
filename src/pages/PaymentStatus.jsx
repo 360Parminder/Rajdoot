@@ -10,24 +10,24 @@ const PaymentStatus = () => {
 
   if (!location.state) {
     return (
-      <div className="min-h-screen bg-black text-white p-6 flex items-center justify-center">
+      <div className="min-h-screen bg-gradient-to-br from-sky-100/80 via-blue-50/50 to-indigo-100/60 dark:from-[#061126] dark:via-[#050d1e] dark:to-[#07142b] text-slate-900 dark:text-white p-6 flex items-center justify-center">
         <div className="text-center">
           <h2 className="text-2xl font-bold mb-4">No Payment Information</h2>
-          <p className="text-gray-400">Please complete a payment to view status.</p>
+          <p className="text-slate-600 dark:text-slate-400">Please complete a payment to view status.</p>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-black text-white p-6">
+    <div className="min-h-screen bg-gradient-to-br from-sky-100/80 via-blue-50/50 to-indigo-100/60 dark:from-[#061126] dark:via-[#050d1e] dark:to-[#07142b] text-slate-900 dark:text-white p-6 pt-24">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
         className="max-w-2xl mx-auto"
       >
-        <div className="bg-gray-900 rounded-xl p-8 border border-gray-800">
+        <div className="bg-white/90 dark:bg-[#08152e] rounded-2xl p-8 border border-sky-200 dark:border-sky-800/70 shadow-sm">
           <div className="flex flex-col items-center justify-center mb-8">
             {status === "success" ? (
               <CheckmarkBadge02Icon className="w-16 h-16 text-green-500 mb-4" />

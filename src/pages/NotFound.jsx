@@ -18,7 +18,7 @@ const NotFound = () => {
             initial={{ opacity: 0, scale: 0.5 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.2 }}
-            className="text-9xl font-bold bg-gradient-to-r from-blue-500 to-purple-500 text-transparent bg-clip-text mb-4"
+            className="text-9xl font-extrabold text-[#1642B8] mb-4"
           >
             404
           </motion.h1>
@@ -26,7 +26,7 @@ const NotFound = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3 }}
-            className="text-3xl font-bold text-white mb-4"
+            className="text-3xl font-bold text-slate-900 mb-4"
           >
             Page Not Found
           </motion.h2>
@@ -34,7 +34,7 @@ const NotFound = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4 }}
-            className="text-gray-400 mb-8 max-w-md mx-auto"
+            className="text-slate-600 mb-8 max-w-md mx-auto"
           >
             The page you're looking for doesn't exist or has been moved.
           </motion.p>
@@ -47,7 +47,7 @@ const NotFound = () => {
               <motion.button
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
-                className="inline-flex items-center px-6 py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-lg font-semibold hover:shadow-lg hover:shadow-blue-500/20 transition-shadow"
+                className="inline-flex items-center px-6 py-3 bg-[#1642B8] hover:bg-[#13399E] text-white rounded-lg font-semibold shadow-sm transition-all"
               >
                 <ArrowLeft01Icon className="w-5 h-5 mr-2" />
                 Back to Home

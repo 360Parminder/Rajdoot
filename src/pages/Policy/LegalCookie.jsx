@@ -20,9 +20,9 @@ const CookiePolicy = () => {
               <motion.button
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
-                className="inline-flex items-center text-blue-400 hover:text-blue-300 mb-6"
+                className="inline-flex items-center text-[#1642B8] hover:underline mb-6 font-medium text-sm"
               >
-                <ArrowLeft01Icon className="w-5 h-5 mr-2" />
+                <ArrowLeft01Icon className="w-4 h-4 mr-2" />
                 Back to Home
               </motion.button>
             </Link>
@@ -30,7 +30,7 @@ const CookiePolicy = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 }}
-              className="text-4xl font-bold bg-gradient-to-r from-blue-500 to-purple-500 text-transparent bg-clip-text mb-4"
+              className="text-4xl font-extrabold text-[#1642B8] mb-4"
             >
               Cookie Policy
             </motion.h1>
@@ -38,7 +38,7 @@ const CookiePolicy = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3 }}
-              className="text-gray-400"
+              className="text-slate-500 text-sm"
             >
               Last updated: {new Date().toLocaleDateString()}
             </motion.p>
@@ -49,11 +49,11 @@ const CookiePolicy = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4 }}
-            className="space-y-6"
+            className="space-y-6 [&_section]:bg-white [&_section]:border-slate-200 [&_section]:shadow-xs [&_h2]:text-slate-950 [&_p]:text-slate-600 [&_li]:text-slate-600"
           >
             <motion.section 
               whileHover={{ y: -2 }}
-              className="bg-gray-900/50 backdrop-blur-sm rounded-xl p-8 border border-gray-800 hover:border-gray-700 transition-all"
+              className="bg-slate-950/70 dark:bg-[#070c18]/90 backdrop-blur-md rounded-2xl p-8 border border-slate-800 hover:border-slate-700 transition-all shadow-xl"
             >
               <h2 className="text-2xl font-bold text-white mb-4">What are cookies?</h2>
               <p className="text-gray-300 leading-relaxed">
@@ -64,7 +64,7 @@ const CookiePolicy = () => {
 
             <motion.section 
               whileHover={{ y: -2 }}
-              className="bg-gray-900/50 backdrop-blur-sm rounded-xl p-8 border border-gray-800 hover:border-gray-700 transition-all"
+              className="bg-slate-950/70 dark:bg-[#070c18]/90 backdrop-blur-md rounded-2xl p-8 border border-slate-800 hover:border-slate-700 transition-all shadow-xl"
             >
               <h2 className="text-2xl font-bold text-white mb-4">How we use cookies</h2>
               <p className="text-gray-300 mb-4">We use cookies for several reasons, including:</p>
@@ -78,22 +78,22 @@ const CookiePolicy = () => {
 
             <motion.section 
               whileHover={{ y: -2 }}
-              className="bg-gray-900/50 backdrop-blur-sm rounded-xl p-8 border border-gray-800 hover:border-gray-700 transition-all"
+              className="bg-slate-950/70 dark:bg-[#070c18]/90 backdrop-blur-md rounded-2xl p-8 border border-slate-800 hover:border-slate-700 transition-all shadow-xl"
             >
               <h2 className="text-2xl font-bold text-white mb-4">Types of cookies we use</h2>
               <div className="text-gray-300 space-y-4">
                 <p>
-                  <span className="font-semibold text-blue-400">First-party cookies:</span> These are cookies that are set by our website.
+                  <span className="font-semibold text-sky-400">First-party cookies:</span> These are cookies that are set by our website.
                 </p>
                 <p>
-                  <span className="font-semibold text-blue-400">Third-party cookies:</span> These are cookies set by someone other than us when you visit our website.
+                  <span className="font-semibold text-sky-400">Third-party cookies:</span> These are cookies set by someone other than us when you visit our website.
                 </p>
               </div>
             </motion.section>
 
             <motion.section 
               whileHover={{ y: -2 }}
-              className="bg-gray-900/50 backdrop-blur-sm rounded-xl p-8 border border-gray-800 hover:border-gray-700 transition-all"
+              className="bg-slate-950/70 dark:bg-[#070c18]/90 backdrop-blur-md rounded-2xl p-8 border border-slate-800 hover:border-slate-700 transition-all shadow-xl"
             >
               <h2 className="text-2xl font-bold text-white mb-4">Managing cookies</h2>
               <p className="text-gray-300 mb-4">
@@ -105,7 +105,7 @@ const CookiePolicy = () => {
                 <li>
                   <a 
                     href="https://support.google.com/chrome/answer/95647" 
-                    className="text-blue-400 hover:text-blue-300 transition-colors"
+                    className="text-sky-400 hover:text-sky-300 transition-colors"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
@@ -115,7 +115,7 @@ const CookiePolicy = () => {
                 <li>
                   <a 
                     href="https://support.mozilla.org/en-US/kb/cookies-information-websites-store-on-your-computer" 
-                    className="text-blue-400 hover:text-blue-300 transition-colors"
+                    className="text-sky-400 hover:text-sky-300 transition-colors"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
@@ -125,7 +125,7 @@ const CookiePolicy = () => {
                 <li>
                   <a 
                     href="https://support.microsoft.com/en-us/windows/microsoft-edge-browsing-data-and-privacy-bb8174ba-9d73-dcf2-9b4a-c582b4e640dd" 
-                    className="text-blue-400 hover:text-blue-300 transition-colors"
+                    className="text-sky-400 hover:text-sky-300 transition-colors"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
@@ -135,7 +135,7 @@ const CookiePolicy = () => {
                 <li>
                   <a 
                     href="https://support.apple.com/guide/safari/manage-cookies-and-website-data-sfri11471/mac" 
-                    className="text-blue-400 hover:text-blue-300 transition-colors"
+                    className="text-sky-400 hover:text-sky-300 transition-colors"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
@@ -147,7 +147,7 @@ const CookiePolicy = () => {
 
             <motion.section 
               whileHover={{ y: -2 }}
-              className="bg-gray-900/50 backdrop-blur-sm rounded-xl p-8 border border-gray-800 hover:border-gray-700 transition-all"
+              className="bg-slate-950/70 dark:bg-[#070c18]/90 backdrop-blur-md rounded-2xl p-8 border border-slate-800 hover:border-slate-700 transition-all shadow-xl"
             >
               <h2 className="text-2xl font-bold text-white mb-4">Changes to our Cookie Policy</h2>
               <p className="text-gray-300 leading-relaxed">
@@ -158,15 +158,15 @@ const CookiePolicy = () => {
 
             <motion.section 
               whileHover={{ y: -2 }}
-              className="bg-gray-900/50 backdrop-blur-sm rounded-xl p-8 border border-gray-800 hover:border-gray-700 transition-all"
+              className="bg-slate-950/70 dark:bg-[#070c18]/90 backdrop-blur-md rounded-2xl p-8 border border-slate-800 hover:border-slate-700 transition-all shadow-xl"
             >
               <h2 className="text-2xl font-bold text-white mb-4">Contact us</h2>
               <p className="text-gray-300 mb-4">
                 If you have any questions about our Cookie Policy, please contact us at:
               </p>
               <div className="text-gray-300 space-y-2">
-                <p>Email: <a href="mailto:360.parminder@gmail.com" className="text-blue-400 hover:text-blue-300 transition-colors">360.parminder@gmail.com</a></p>
-                <p>Address: Rajdoot, Alwar, Rajasthan, India</p>
+                <p>Email: <a href="mailto:support@rajdoot.pro" className="text-sky-400 hover:text-sky-300 transition-colors">support@rajdoot.pro</a></p>
+                <p>Address: Webmint (Rajdoot), Alwar, Rajasthan, India</p>
               </div>
             </motion.section>
           </motion.div>

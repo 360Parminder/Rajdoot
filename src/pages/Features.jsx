@@ -176,13 +176,13 @@ const Features = () => {
   });
 
   return (
-    <div className={cn('flex', 'min-h-screen', 'bg-white', 'dark:bg-neutral-950', 'pt-16', 'font-sans', 'text-left')}>
+    <div className={cn('flex', 'min-h-screen', 'bg-[#F5F7FB]', 'dark:bg-[#050C20]', 'pt-16', 'font-sans', 'text-left', 'transition-colors', 'duration-300')}>
       {/* Left Sidebar */}
-      <aside className={cn('w-[280px]', 'hidden', 'md:block', 'flex-shrink-0', 'border-r', 'border-neutral-200', 'dark:border-neutral-800', 'h-[calc(100vh-64px)]', 'sticky', 'top-16', 'overflow-y-auto')}>
+      <aside className={cn('w-[280px]', 'hidden', 'md:block', 'flex-shrink-0', 'border-r', 'border-slate-200', 'dark:border-blue-900/50', 'bg-[#EAEEF6]', 'dark:bg-[#081330]', 'h-[calc(100vh-64px)]', 'sticky', 'top-16', 'overflow-y-auto')}>
         <nav className={cn('p-4', 'space-y-6', 'mt-2')}>
           {/* Search Box */}
           <div className="relative mb-2">
-            <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-neutral-400">
+            <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
               <Search01Icon size={15} />
             </div>
             <input
@@ -192,11 +192,11 @@ const Features = () => {
               onChange={(e) => setSearchQuery(e.target.value)}
               className={cn(
                 'w-full', 'pl-9', 'pr-3', 'py-1.5', 'text-[13px]',
-                'bg-neutral-50', 'dark:bg-neutral-900',
-                'border', 'border-neutral-200', 'dark:border-neutral-800',
-                'rounded-lg', 'text-neutral-900', 'dark:text-white',
-                'placeholder-neutral-400',
-                'focus:outline-none', 'focus:ring-1', 'focus:ring-neutral-400', 'dark:focus:ring-neutral-600'
+                'bg-slate-100', 'dark:bg-[#0a1122]',
+                'border', 'border-slate-200', 'dark:border-slate-800',
+                'rounded-lg', 'text-slate-900', 'dark:text-white',
+                'placeholder-slate-400',
+                'focus:outline-none', 'focus:ring-2', 'focus:ring-sky-500/30', 'focus:border-sky-500'
               )}
             />
           </div>
@@ -211,7 +211,7 @@ const Features = () => {
             return (
               <div key={index}>
                 {group.title && (
-                  <h4 className={cn('text-[12px]', 'font-semibold', 'text-neutral-500', 'dark:text-neutral-400', 'mb-2', 'px-3')}>
+                  <h4 className={cn('text-[12px]', 'font-semibold', 'text-slate-400', 'uppercase', 'tracking-wider', 'mb-2', 'px-3')}>
                     {group.title}
                   </h4>
                 )}
@@ -224,10 +224,10 @@ const Features = () => {
                             to={item.path}
                             className={cn(
                               'w-full', 'flex', 'items-center', 'justify-between', 'px-3', 'py-1.5',
-                              'text-[14px]', 'rounded-md', 'transition-colors',
-                              'text-neutral-600', 'dark:text-neutral-400',
-                              'hover:bg-neutral-50', 'dark:hover:bg-neutral-800/50',
-                              'hover:text-neutral-900', 'dark:hover:text-neutral-200'
+                              'text-[14px]', 'rounded-lg', 'transition-colors',
+                              'text-slate-600', 'dark:text-slate-400',
+                              'hover:bg-slate-100', 'dark:hover:bg-slate-800/50',
+                              'hover:text-slate-900', 'dark:hover:text-slate-200'
                             )}
                           >
                             <div className="flex items-center gap-2.5">
@@ -247,10 +247,10 @@ const Features = () => {
                           onClick={() => setActiveCategory(item.id)}
                           className={cn(
                             'w-full', 'flex', 'items-center', 'justify-between', 'px-3', 'py-1.5',
-                            'text-[14px]', 'rounded-md', 'transition-colors',
+                            'text-[14px]', 'rounded-lg', 'transition-colors',
                             isActive
-                              ? 'bg-neutral-100 dark:bg-neutral-800 text-neutral-900 dark:text-white font-medium'
-                              : 'text-neutral-600 dark:text-neutral-400 hover:bg-neutral-50 dark:hover:bg-neutral-800/50 hover:text-neutral-900 dark:hover:text-neutral-200'
+                              ? 'bg-sky-50 dark:bg-sky-950/60 text-sky-600 dark:text-sky-400 font-semibold border-l-2 border-sky-500'
+                              : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50 hover:text-slate-900 dark:hover:text-slate-200'
                           )}
                         >
                           <div className="flex items-center gap-2.5">
@@ -272,14 +272,14 @@ const Features = () => {
       <main className={cn('flex-1', 'overflow-x-hidden', 'p-6', 'md:p-10', 'lg:p-14')}>
         <div className={cn('max-w-[850px]', 'mx-auto')}>
           {/* Mobile Category Selector */}
-          <div className="md:hidden mb-6 pb-4 border-b border-neutral-200 dark:border-neutral-800">
-            <label className="block text-xs font-semibold text-neutral-500 uppercase tracking-wider mb-2">
+          <div className="md:hidden mb-6 pb-4 border-b border-slate-200 dark:border-slate-800">
+            <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">
               Select Category
             </label>
             <select
               value={activeCategory}
               onChange={(e) => setActiveCategory(e.target.value)}
-              className="w-full py-2 px-3 text-sm bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-lg text-neutral-900 dark:text-white"
+              className="w-full py-2 px-3 text-sm bg-slate-50 dark:bg-[#070c18] border border-slate-200 dark:border-slate-800 rounded-lg text-slate-900 dark:text-white"
             >
               <option value="all">All Capabilities</option>
               <option value="messaging">Core Messaging</option>
@@ -291,77 +291,25 @@ const Features = () => {
           </div>
 
           {/* Header */}
-          <div className="mb-12">
-            <span className={cn('text-[14px]', 'font-medium', 'text-neutral-500', 'dark:text-neutral-400', 'mb-3', 'block', 'underline', 'decoration-neutral-300', 'dark:decoration-neutral-700', 'underline-offset-4')}>
-              Platform Capabilities
-            </span>
-            <h1 className={cn('text-3xl', 'md:text-[38px]', 'leading-tight', 'font-bold', 'text-neutral-900', 'dark:text-white', 'tracking-tight', 'mb-3')}>
-              Powerful Features for Modern Messaging
+          <div className="mb-10">
+            <h1 className={cn('text-3xl', 'font-bold', 'text-slate-950', 'dark:text-white', 'tracking-tight', 'mb-2')}>
+              Features
             </h1>
-            <p className={cn('text-[15px]', 'text-neutral-600', 'dark:text-neutral-400', 'leading-relaxed')}>
-              Discover the full suite of communication APIs, real-time OTP routing, intelligent carrier failovers, and developer tools powering Rajdoot.
+            <p className={cn('text-sm', 'text-slate-600', 'dark:text-slate-400')}>
+              Core SMS, OTP routing, and developer tools.
             </p>
           </div>
-
-          {/* Quick Overview Summary Grid (when All is selected) */}
-          {activeCategory === 'all' && searchQuery === '' && (
-            <div className={cn('grid', 'sm:grid-cols-2', 'gap-4', 'mb-16')}>
-              {[
-                {
-                  title: 'Sub-2s Dispatch SLA',
-                  desc: 'Direct carrier connections provide instantaneous transactional delivery worldwide.',
-                  icon: <FlashIcon size={22} className="text-neutral-700 dark:text-neutral-300" />
-                },
-                {
-                  title: 'Developer Sandbox',
-                  desc: 'Simulate verification codes and responses without consuming live billing units.',
-                  icon: <CodeIcon size={22} className="text-neutral-700 dark:text-neutral-300" />
-                },
-                {
-                  title: 'Telecom Carrier Failover',
-                  desc: 'Multi-route redundancy automatically reroutes around carrier latency spikes.',
-                  icon: <GlobeIcon size={22} className="text-neutral-700 dark:text-neutral-300" />
-                },
-                {
-                  title: 'End-to-End Encryption',
-                  desc: 'Encrypted payloads, TLS in transit, and automatic secret token invalidation.',
-                  icon: <Shield01Icon size={22} className="text-neutral-700 dark:text-neutral-300" />
-                }
-              ].map((card, idx) => (
-                <div
-                  key={idx}
-                  className={cn(
-                    'border', 'border-neutral-200', 'dark:border-neutral-800',
-                    'rounded-xl', 'p-6',
-                    'hover:border-neutral-300', 'dark:hover:border-neutral-700',
-                    'transition-all', 'bg-white', 'dark:bg-neutral-900',
-                    'flex', 'flex-col', 'items-start'
-                  )}
-                >
-                  <div className={cn('w-12', 'h-12', 'rounded-full', 'border', 'border-neutral-100', 'dark:border-neutral-800', 'flex', 'items-center', 'justify-center', 'mb-4', 'bg-neutral-50', 'dark:bg-neutral-950')}>
-                    {card.icon}
-                  </div>
-                  <h3 className={cn('text-[15px]', 'font-semibold', 'text-neutral-900', 'dark:text-white', 'mb-2')}>
-                    {card.title}
-                  </h3>
-                  <p className={cn('text-[14px]', 'leading-[1.6]', 'text-neutral-500', 'dark:text-neutral-400')}>
-                    {card.desc}
-                  </p>
-                </div>
-              ))}
-            </div>
-          )}
 
           {/* Feature Categories Detail Sections */}
           <div className="space-y-16">
             {filteredCategories.map((group) => (
               <div key={group.id} className="space-y-6">
                 {/* Category Header */}
-                <div className="pb-3 border-b border-neutral-200 dark:border-neutral-800">
-                  <h2 className={cn('text-xl', 'font-semibold', 'text-neutral-900', 'dark:text-white', 'mb-1', 'tracking-tight')}>
+                <div className="pb-3 border-b border-slate-200 dark:border-slate-800">
+                  <h2 className={cn('text-xl', 'font-semibold', 'text-slate-900', 'dark:text-white', 'mb-1', 'tracking-tight')}>
                     {group.category}
                   </h2>
-                  <p className={cn('text-[14px]', 'text-neutral-500', 'dark:text-neutral-400')}>
+                  <p className={cn('text-[14px]', 'text-slate-500', 'dark:text-slate-400')}>
                     {group.description}
                   </p>
                 </div>
@@ -372,21 +320,21 @@ const Features = () => {
                     <div
                       key={itemIdx}
                       className={cn(
-                        'border', 'border-neutral-200', 'dark:border-neutral-800',
-                        'rounded-xl', 'p-5',
-                        'hover:border-neutral-300', 'dark:hover:border-neutral-700',
-                        'transition-all', 'bg-white', 'dark:bg-neutral-900',
+                        'border', 'border-slate-200', 'dark:border-slate-800/80',
+                        'rounded-2xl', 'p-5',
+                        'hover:border-sky-500/40', 'dark:hover:border-sky-500/40',
+                        'transition-all', 'bg-white', 'dark:bg-[#070c18]', 'shadow-xs',
                         'flex', 'flex-col', 'justify-between'
                       )}
                     >
                       <div>
-                        <div className={cn('w-10', 'h-10', 'rounded-lg', 'border', 'border-neutral-100', 'dark:border-neutral-800', 'flex', 'items-center', 'justify-center', 'mb-4', 'bg-neutral-50', 'dark:bg-neutral-950')}>
+                        <div className={cn('w-10', 'h-10', 'rounded-xl', 'border', 'border-sky-500/20', 'flex', 'items-center', 'justify-center', 'mb-4', 'bg-sky-500/10', 'text-sky-500')}>
                           {item.icon}
                         </div>
-                        <h4 className={cn('text-[14px]', 'font-semibold', 'text-neutral-900', 'dark:text-white', 'mb-2')}>
+                        <h4 className={cn('text-[14px]', 'font-semibold', 'text-slate-900', 'dark:text-white', 'mb-2')}>
                           {item.title}
                         </h4>
-                        <p className={cn('text-[13px]', 'leading-[1.6]', 'text-neutral-500', 'dark:text-neutral-400')}>
+                        <p className={cn('text-[13px]', 'leading-[1.6]', 'text-slate-500', 'dark:text-slate-400')}>
                           {item.description}
                         </p>
                       </div>
@@ -397,8 +345,8 @@ const Features = () => {
             ))}
 
             {filteredCategories.length === 0 && (
-              <div className="py-16 text-center border border-neutral-200 dark:border-neutral-800 rounded-xl bg-neutral-50 dark:bg-neutral-900">
-                <p className="text-sm text-neutral-500 dark:text-neutral-400">
+              <div className="py-16 text-center border border-slate-200 dark:border-slate-800 rounded-2xl bg-white dark:bg-[#070c18]">
+                <p className="text-sm text-slate-500 dark:text-slate-400">
                   No features matched your search term "{searchQuery}".
                 </p>
               </div>
@@ -406,25 +354,25 @@ const Features = () => {
           </div>
 
           {/* Bottom Next Steps */}
-          <div className="mt-16 pt-8 border-t border-neutral-200 dark:border-neutral-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div className="mt-16 pt-8 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div>
-              <h4 className="text-[14px] font-semibold text-neutral-900 dark:text-white mb-1">
+              <h4 className="text-[14px] font-semibold text-slate-900 dark:text-white mb-1">
                 Ready to integrate Rajdoot?
               </h4>
-              <p className="text-[13px] text-neutral-500 dark:text-neutral-400">
+              <p className="text-[13px] text-slate-500 dark:text-slate-400">
                 Check our documentation quickstart or explore the full API reference.
               </p>
             </div>
             <div className="flex items-center gap-3">
               <Link
                 to="/docs"
-                className="px-4 py-2 text-xs font-semibold rounded-lg border border-neutral-200 dark:border-neutral-800 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-50 dark:hover:bg-neutral-900 transition-colors"
+                className="px-4 py-2 text-xs font-semibold rounded-xl border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
               >
                 Read Documentation
               </Link>
               <Link
                 to="/plans"
-                className="px-4 py-2 text-xs font-semibold rounded-lg bg-neutral-900 dark:bg-white text-white dark:text-neutral-950 hover:bg-neutral-800 dark:hover:bg-neutral-100 transition-colors"
+                className="px-4 py-2 text-xs font-semibold rounded-xl bg-gradient-to-r from-sky-500 to-sky-600 hover:from-sky-400 hover:to-sky-500 text-white shadow-xs transition-all"
               >
                 View Plans
               </Link>

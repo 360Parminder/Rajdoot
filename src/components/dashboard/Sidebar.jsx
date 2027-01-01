@@ -2,7 +2,7 @@
 import { useNavigate } from 'react-router-dom';
 import { Home01Icon, ArrowLeftRightIcon, CheckmarkBadge01Icon, ComputerTerminal01Icon, DashboardSquare01Icon, UserIcon, Settings01Icon, ArrowRight01Icon, Cancel01Icon, CreditCardIcon, Logout01Icon, Key01Icon, BarChartIcon } from 'hugeicons-react';
 import { motion, AnimatePresence } from 'framer-motion';
-import icon from '../../assets/image/icon.png';
+import RajdootLogo from '../Common/RajdootLogo';
 import { useAuth } from '../../hooks/useAuth';
 import { cn } from "../../lib/utils";
 import ThemeToggle from '../Common/ThemeToggle';
@@ -54,16 +54,11 @@ const Sidebar = ({ sidebarOpen, activeTab, handleTabClick, setShowProfileCard, o
     <motion.div
       initial={{ width: sidebarOpen ? 256 : 56 }}
       animate={{ width: sidebarOpen ? 256 : 56 }}
-      className={`h-[95%] my-2 ml-2 bg-slate-50 dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100 border-neutral-300 dark:border-neutral-700 backdrop-blur-sm border rounded-2xl flex flex-col py-3 relative transition-all duration-300`}
+      className={`h-[95%] my-2 ml-2 bg-white dark:bg-[#070c18] text-slate-900 dark:text-slate-100 border-slate-200 dark:border-slate-800/80 backdrop-blur-sm border rounded-2xl flex flex-col py-3 relative transition-all duration-300 shadow-xs`}
     >
-      <div className={`flex items-center justify-between mx-2 p-2 rounded-lg hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors`}>
-        <button onClick={() => navigate('/')} className={cn('flex', 'items-center')}>
-          <div className={`${sidebarOpen ? "size-8" : "w-8 h-8"}  p-1 flex items-center justify-center`}>
-            <img src={icon} alt="logo" className={cn('w-full', 'h-full', 'object-contain')} />
-          </div>
-          <p>
-            {sidebarOpen && <span className={cn('ml-2', 'text-lg', 'font-semibold', 'text-neutral-900', 'dark:text-neutral-100')}>Rajdoot</span>}
-          </p>
+      <div className={`flex items-center justify-between mx-2 p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-colors`}>
+        <button onClick={() => navigate('/')} className={cn('flex', 'items-center', 'overflow-hidden')}>
+          <RajdootLogo size="sm" showText={sidebarOpen} showBadge={false} />
         </button>
       </div>
 
@@ -77,13 +72,13 @@ const Sidebar = ({ sidebarOpen, activeTab, handleTabClick, setShowProfileCard, o
                     onClick={() => toggleSubmenu(item.id)}
                     className={`flex items-center w-full ${sidebarOpen ? "px-4 py-3" : "p-2 mx-1"} justify-between rounded-lg transition-colors
                       ${openSubmenus[item.id]
-                        ? 'bg-neutral-200 dark:bg-neutral-800 text-neutral-900 dark:text-neutral-100'
-                        : 'text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800 hover:text-neutral-900 dark:hover:text-neutral-100'
+                        ? 'bg-slate-100 dark:bg-slate-800/80 text-slate-900 dark:text-white'
+                        : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50 hover:text-slate-900 dark:hover:text-white'
                       }`}
                   >
                     <div className={cn('flex', 'items-center', 'gap-3')}>
                       {item.icon}
-                      {sidebarOpen && <span className="text-sm">{item.label}</span>}
+                      {sidebarOpen && <span className="text-sm font-medium">{item.label}</span>}
                     </div>
                     {sidebarOpen && (
                       <ArrowRight01Icon
@@ -105,8 +100,8 @@ const Sidebar = ({ sidebarOpen, activeTab, handleTabClick, setShowProfileCard, o
                             onClick={() => handleTabClick(subItem.id)}
                             className={`flex items-center w-full px-4 py-2 gap-3 text-sm rounded-lg transition-colors
                               ${activeTab === subItem.id
-                                ? 'bg-orange-500/15 dark:bg-orange-500/20 text-orange-600 dark:text-orange-400 font-medium border-l-2 border-orange-500'
-                                : 'text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800 hover:text-orange-500 dark:hover:text-orange-400'
+                                ? 'bg-sky-50 dark:bg-sky-950/60 text-sky-600 dark:text-sky-400 font-semibold border-l-2 border-sky-500'
+                                : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50 hover:text-sky-600 dark:hover:text-sky-400'
                               }`}
                           >
                             {subItem.icon}
@@ -122,12 +117,12 @@ const Sidebar = ({ sidebarOpen, activeTab, handleTabClick, setShowProfileCard, o
                   onClick={() => handleTabClick(item.id)}
                   className={`flex items-center w-full ${sidebarOpen ? "px-4 py-3" : "p-2 mx-3"} gap-3 rounded-lg transition-colors
                     ${activeTab === item.id
-                      ? 'bg-orange-500/15 dark:bg-orange-500/20 text-orange-600 dark:text-orange-400 font-medium border-l-2 border-orange-500'
-                      : 'text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800 hover:text-orange-500 dark:hover:text-orange-400'
+                      ? 'bg-sky-50 dark:bg-sky-950/60 text-sky-600 dark:text-sky-400 font-semibold border-l-2 border-sky-500'
+                      : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50 hover:text-sky-600 dark:hover:text-sky-400'
                     }`}
                 >
                   {item.icon}
-                  {sidebarOpen && <span className="text-sm">{item.label}</span>}
+                  {sidebarOpen && <span className="text-sm font-medium">{item.label}</span>}
                 </button>
               )}
             </li>
@@ -135,11 +130,11 @@ const Sidebar = ({ sidebarOpen, activeTab, handleTabClick, setShowProfileCard, o
         </ul>
       </nav>
 
-      <div className={cn('px-3', 'py-3', 'space-y-2', 'border-t', 'border-neutral-200', 'dark:border-neutral-800')}>
+      <div className={cn('px-3', 'py-3', 'space-y-2', 'border-t', 'border-slate-200', 'dark:border-slate-800')}>
         <div className="flex items-center justify-between px-1">
           {sidebarOpen ? (
             <div className="flex items-center justify-between w-full py-1">
-              <span className="text-xs font-semibold text-neutral-500 dark:text-neutral-400 uppercase tracking-wider">Theme</span>
+              <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Theme</span>
               <ThemeToggle showLabel={true} />
             </div>
           ) : (
@@ -149,20 +144,20 @@ const Sidebar = ({ sidebarOpen, activeTab, handleTabClick, setShowProfileCard, o
 
         <button
           onClick={() => setShowProfileCard(true)}
-          className={`flex items-center ${sidebarOpen ? 'w-full p-2' : 'p-2'} rounded-lg hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors`}
+          className={`flex items-center ${sidebarOpen ? 'w-full p-2' : 'p-2'} rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-colors`}
         >
-          <div className={`rounded-lg bg-neutral-200 dark:bg-neutral-700 flex items-center justify-center overflow-hidden border border-neutral-300 dark:border-neutral-600
+          <div className={`rounded-lg bg-sky-50 dark:bg-sky-950/50 flex items-center justify-center overflow-hidden border border-sky-200 dark:border-sky-800/60
             ${sidebarOpen ? 'w-8 h-8 mr-2' : 'w-8 h-8'}`}>
             {user?.image ? (
               <img src={user.image} alt="Profile" className={cn('w-full', 'h-full', 'object-cover')} />
             ) : (
-              <UserIcon className={cn('w-4', 'h-4', 'text-neutral-600', 'dark:text-neutral-300')} />
+              <UserIcon className={cn('w-4', 'h-4', 'text-sky-500 dark:text-sky-400')} />
             )}
           </div>
           {sidebarOpen && (
             <div className="text-left">
-              <p className={cn('text-sm', 'font-medium', 'text-neutral-900', 'dark:text-neutral-100', 'capitalize')}>{user?.name}</p>
-              <p className={cn('text-xs', 'text-neutral-600', 'dark:text-neutral-400', 'truncate')}>{user?.email}</p>
+              <p className={cn('text-sm', 'font-medium', 'text-slate-900', 'dark:text-slate-100', 'capitalize')}>{user?.name}</p>
+              <p className={cn('text-xs', 'text-slate-500', 'dark:text-slate-400', 'truncate')}>{user?.email}</p>
             </div>
           )}
         </button>
