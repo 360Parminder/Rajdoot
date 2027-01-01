@@ -152,7 +152,7 @@ const apiKey = "${value?.apis[0]?.secretKey || 'YOUR_API_KEY'}";
 async function sendOTP() {
   try {
     const response = await axios.post(
-      'https://api.rajdoot.wtf/api/v1/messages/sendOtp',
+      'https://api.rajdoot.com/api/v1/messages/sendOtp',
       {
         recipient: "${phoneNumber}",
         otp_length: 6
@@ -174,7 +174,7 @@ async function sendOTP() {
 async function verifyOTP() {
   try {
     const response = await axios.post(
-      'https://api.rajdoot.wtf/api/v1/messages/verifyOtp',
+      'https://api.rajdoot.com/api/v1/messages/verifyOtp',
       {
         recipient: "${phoneNumber}",
         otp: "${otp}"
@@ -332,22 +332,22 @@ public class OTPVerification {
                 animate={{ opacity: 1, y: 0 }}
                 className="mb-8"
             >
-                <h1 className="text-3xl font-bold text-neutral-900 dark:text-neutral-100 mb-2">
+                <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-slate-100 tracking-tight mb-2">
                     OTP Verification Console
                 </h1>
-                <p className="text-neutral-600 dark:text-neutral-400 max-w-2xl">
+                <p className="text-sm text-slate-500 dark:text-slate-400 max-w-2xl">
                     Test our OTP verification API with real requests and get sample code for your integration.
                 </p>
             </motion.div>
 
             {/* API Key Selection */}
-            <div className="bg-slate-100/70 dark:bg-neutral-800/50 backdrop-blur-sm border border-neutral-300 dark:border-neutral-700 rounded-xl p-6 mb-6">
-                <h2 className="text-xl font-semibold text-neutral-900 dark:text-neutral-100 mb-4 flex items-center gap-2">
-                    <Key01Icon className="w-5 h-5 text-orange-500 dark:text-orange-400" />
+            <div className="bg-slate-50/70 dark:bg-[#0a1122] backdrop-blur-sm border border-slate-200 dark:border-slate-800/80 rounded-2xl p-6 mb-6 shadow-xs">
+                <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100 mb-4 flex items-center gap-2">
+                    <Key01Icon className="w-5 h-5 text-sky-500 dark:text-sky-400" />
                     Select API Key
                 </h2>
                 <select
-                    className="w-full bg-neutral-100 dark:bg-neutral-700/50 border border-neutral-300 dark:border-neutral-600 rounded-lg py-2.5 px-4 text-neutral-900 dark:text-neutral-100 focus:outline-none focus:ring-2 focus:ring-orange-500/50 focus:border-orange-500/30 transition-all"
+                    className="w-full bg-slate-50 dark:bg-[#070c18] border border-slate-200 dark:border-slate-800 rounded-xl py-2.5 px-4 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-sky-500/30 focus:border-sky-500 transition-all text-sm"
                 >
                     {value?.apis?.length > 0 ? (
                         value.apis.map((item, index) => (
@@ -364,46 +364,46 @@ public class OTPVerification {
             {/* Main Content */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 {/* Left Side - Test Panel */}
-                <div className="bg-slate-100/70 dark:bg-neutral-800/50 backdrop-blur-sm border border-neutral-300 dark:border-neutral-700 rounded-xl p-6">
-                    <div className="flex border-b border-neutral-200 dark:border-neutral-700 mb-6">
+                <div className="bg-slate-50/70 dark:bg-[#0a1122] backdrop-blur-sm border border-slate-200 dark:border-slate-800/80 rounded-2xl p-6 shadow-xs">
+                    <div className="flex border-b border-slate-200 dark:border-slate-800 mb-6">
                         <motion.button
-                            whileHover={{ scale: 1.02 }}
-                            whileTap={{ scale: 0.98 }}
-                            className={`flex-1 py-3 px-4 text-center font-medium transition-colors ${activeTab === 'code' ? 'text-orange-600 dark:text-orange-400 border-b-2 border-orange-500' : 'text-neutral-500 dark:text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-300'}`}
+                            whileHover={{ scale: 1.01 }}
+                            whileTap={{ scale: 0.99 }}
+                            className={`flex-1 py-3 px-4 text-center text-sm font-semibold transition-colors ${activeTab === 'code' ? 'text-sky-600 dark:text-sky-400 border-b-2 border-sky-500' : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'}`}
                             onClick={() => setActiveTab('code')}
                         >
                             <div className="flex items-center justify-center gap-2">
-                                <CodeIcon className="w-5 h-5" />
+                                <CodeIcon className="w-4 h-4" />
                                 <span>Code Testing</span>
                             </div>
                         </motion.button>
                         <motion.button
-                            whileHover={{ scale: 1.02 }}
-                            whileTap={{ scale: 0.98 }}
-                            className={`flex-1 py-3 px-4 text-center font-medium transition-colors ${activeTab === 'nocode' ? 'text-orange-600 dark:text-orange-400 border-b-2 border-orange-500' : 'text-neutral-500 dark:text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-300'}`}
+                            whileHover={{ scale: 1.01 }}
+                            whileTap={{ scale: 0.99 }}
+                            className={`flex-1 py-3 px-4 text-center text-sm font-semibold transition-colors ${activeTab === 'nocode' ? 'text-sky-600 dark:text-sky-400 border-b-2 border-sky-500' : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'}`}
                             onClick={handleNoCodeTest}
                         >
                             <div className="flex items-center justify-center gap-2">
-                                <SmartPhone01Icon className="w-5 h-5" />
+                                <SmartPhone01Icon className="w-4 h-4" />
                                 <span>No-Code Test</span>
                             </div>
                         </motion.button>
                     </div>
 
-                    <div className="space-y-6">
+                    <div className="space-y-5">
                         <div>
-                            <label className="block text-sm font-medium text-neutral-800 dark:text-neutral-200 mb-2">
+                            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
                                 Phone Number
                             </label>
                             <div className="flex gap-2">
                                 <div className="relative">
                                     <button
                                         onClick={() => setIsCountryDropdownOpen(!isCountryDropdownOpen)}
-                                        className="flex items-center gap-2 bg-neutral-100 dark:bg-neutral-700/50 border border-neutral-300 dark:border-neutral-600 rounded-lg py-2.5 px-4 text-neutral-900 dark:text-neutral-100 w-32"
+                                        className="flex items-center gap-2 bg-slate-50 dark:bg-[#070c18] border border-slate-200 dark:border-slate-800 rounded-xl py-2.5 px-3.5 text-slate-900 dark:text-slate-100 w-32 text-sm"
                                     >
                                         <span>{selectedCountry.flag}</span>
                                         <span>{selectedCountry.code}</span>
-                                        <ArrowDown01Icon className={`w-4 h-4 transition-transform ${isCountryDropdownOpen ? 'rotate-180' : ''}`} />
+                                        <ArrowDown01Icon className={`w-3.5 h-3.5 transition-transform ${isCountryDropdownOpen ? 'rotate-180' : ''}`} />
                                     </button>
                                     <AnimatePresence>
                                         {isCountryDropdownOpen && (
@@ -411,13 +411,13 @@ public class OTPVerification {
                                                 initial={{ opacity: 0, y: -10 }}
                                                 animate={{ opacity: 1, y: 0 }}
                                                 exit={{ opacity: 0, y: -10 }}
-                                                className="absolute z-10 mt-1 w-full bg-white dark:bg-neutral-700 border border-neutral-300 dark:border-neutral-600 rounded-lg shadow-lg overflow-hidden"
+                                                className="absolute z-10 mt-1 w-full bg-white dark:bg-[#070c18] border border-slate-200 dark:border-slate-800 rounded-xl shadow-lg overflow-hidden text-sm"
                                             >
                                                 {countryCodes.map((country) => (
                                                     <button
                                                         key={country.code}
                                                         onClick={() => handleCountryChange(country)}
-                                                        className={`w-full text-left px-4 py-2 hover:bg-neutral-100 dark:hover:bg-neutral-600 transition-colors flex items-center gap-2 ${selectedCountry.code === country.code ? 'bg-orange-100 dark:bg-orange-950/30 text-orange-600 dark:text-orange-400' : 'text-neutral-800 dark:text-neutral-300'
+                                                        className={`w-full text-left px-4 py-2 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-colors flex items-center gap-2 ${selectedCountry.code === country.code ? 'bg-sky-50 dark:bg-sky-950/40 text-sky-600 dark:text-sky-400' : 'text-slate-800 dark:text-slate-300'
                                                             }`}
                                                     >
                                                         <span>{country.flag}</span>
@@ -434,7 +434,7 @@ public class OTPVerification {
                                 </div>
                                 <input
                                     type="tel"
-                                    className="flex-1 bg-neutral-100 dark:bg-neutral-700/50 border border-neutral-300 dark:border-neutral-600 rounded-lg py-2.5 px-4 text-neutral-900 dark:text-neutral-100 focus:outline-none focus:ring-2 focus:ring-orange-500/50 focus:border-orange-500/30 transition-all"
+                                    className="flex-1 bg-slate-50 dark:bg-[#070c18] border border-slate-200 dark:border-slate-800 rounded-xl py-2.5 px-4 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-sky-500/30 focus:border-sky-500 transition-all text-sm"
                                     placeholder="Enter phone number"
                                     value={phoneNumber}
                                     onChange={(e) => setPhoneNumber(e.target.value.replace(/\D/g, '').slice(0, 10))}
@@ -444,12 +444,12 @@ public class OTPVerification {
 
                         {showOtpInput && (
                             <div>
-                                <label className="block text-sm font-medium text-neutral-800 dark:text-neutral-200 mb-2">
+                                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
                                     OTP
                                 </label>
                                 <input
                                     type="text"
-                                    className="w-full bg-neutral-100 dark:bg-neutral-700/50 border border-neutral-300 dark:border-neutral-600 rounded-lg py-2.5 px-4 text-neutral-900 dark:text-neutral-100 focus:outline-none focus:ring-2 focus:ring-orange-500/50 focus:border-orange-500/30 transition-all"
+                                    className="w-full bg-slate-50 dark:bg-[#070c18] border border-slate-200 dark:border-slate-800 rounded-xl py-2.5 px-4 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-sky-500/30 focus:border-sky-500 transition-all text-sm"
                                     placeholder="Enter OTP"
                                     value={otp}
                                     onChange={(e) => setOtp(e.target.value.replace(/\D/g, '').slice(0, 6))}
@@ -458,22 +458,22 @@ public class OTPVerification {
                         )}
 
                         <motion.button
-                            whileHover={{ scale: 1.02 }}
-                            whileTap={{ scale: 0.98 }}
+                            whileHover={{ scale: 1.01 }}
+                            whileTap={{ scale: 0.99 }}
                             onClick={showOtpInput ? handleVerifyOTP : handleSendOTP}
-                            className="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white py-3 px-6 rounded-lg shadow-md shadow-orange-500/20 transition-all font-medium"
+                            className="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-sky-500 to-sky-600 hover:from-sky-400 hover:to-sky-500 text-white py-2.5 px-6 rounded-xl shadow-xs hover:shadow-sky-500/20 transition-all font-semibold text-sm"
                         >
-                            <SentIcon className="w-5 h-5" />
+                            <SentIcon className="w-4 h-4" />
                             <span>{showOtpInput ? 'Verify OTP' : 'Send OTP'}</span>
                         </motion.button>
                     </div>
                 </div>
 
                 {/* Right Side - Code Samples */}
-                <div className="bg-slate-100/70 dark:bg-neutral-800/50 backdrop-blur-sm border border-neutral-300 dark:border-neutral-700 rounded-xl p-6">
+                <div className="bg-slate-50/70 dark:bg-[#0a1122] backdrop-blur-sm border border-slate-200 dark:border-slate-800/80 rounded-2xl p-6 shadow-xs">
                     <div className="flex justify-between items-center mb-6">
-                        <h2 className="text-xl font-semibold text-neutral-900 dark:text-neutral-100 flex items-center gap-2">
-                            <ComputerTerminal01Icon className="w-5 h-5 text-orange-500 dark:text-orange-400" />
+                        <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2">
+                            <ComputerTerminal01Icon className="w-5 h-5 text-sky-500 dark:text-sky-400" />
                             Code Samples
                         </h2>
                         <div className="flex gap-1">
@@ -483,9 +483,9 @@ public class OTPVerification {
                                     whileHover={{ scale: 1.05 }}
                                     whileTap={{ scale: 0.95 }}
                                     onClick={() => setActiveLanguage(lang)}
-                                    className={`px-3 py-1 rounded-md text-sm font-medium transition-colors ${activeLanguage === lang
-                                        ? 'bg-orange-100 dark:bg-orange-950/40 text-orange-600 dark:text-orange-400 border border-orange-300 dark:border-orange-800/50'
-                                        : 'text-neutral-500 dark:text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-700'
+                                    className={`px-3 py-1 rounded-lg text-xs font-semibold transition-colors ${activeLanguage === lang
+                                        ? 'bg-sky-50 dark:bg-sky-950/40 text-sky-600 dark:text-sky-400 border border-sky-300 dark:border-sky-800/50'
+                                        : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
                                         }`}
                                 >
                                     {lang.charAt(0).toUpperCase() + lang.slice(1)}
@@ -495,13 +495,13 @@ public class OTPVerification {
                     </div>
 
                     {/* Code Display */}
-                    <div className="bg-neutral-100 dark:bg-neutral-700/50 border border-neutral-300 dark:border-neutral-600 rounded-lg overflow-hidden">
-                        <div className="flex items-center justify-between px-4 py-2 bg-neutral-200 dark:bg-neutral-700 border-b border-neutral-300 dark:border-neutral-600">
+                    <div className="bg-slate-900 dark:bg-[#070c18] border border-slate-800 rounded-xl overflow-hidden shadow-inner">
+                        <div className="flex items-center justify-between px-4 py-2 bg-slate-950/80 border-b border-slate-800">
                             <div className="flex items-center gap-2">
-                                <div className="w-3 h-3 rounded-full bg-red-500"></div>
-                                <div className="w-3 h-3 rounded-full bg-yellow-500"></div>
-                                <div className="w-3 h-3 rounded-full bg-green-500"></div>
-                                <span className="text-xs text-neutral-600 dark:text-neutral-400 ml-2">
+                                <div className="w-2.5 h-2.5 rounded-full bg-red-500/80"></div>
+                                <div className="w-2.5 h-2.5 rounded-full bg-amber-500/80"></div>
+                                <div className="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></div>
+                                <span className="text-xs text-slate-400 ml-2 font-mono">
                                     sample.{activeLanguage === 'javascript' ? 'js' : activeLanguage === 'python' ? 'py' : activeLanguage === 'java' ? 'java' : 'sh'}
                                 </span>
                             </div>

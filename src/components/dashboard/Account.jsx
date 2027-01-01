@@ -45,25 +45,25 @@ const Account = ({handleTabClick}) => {
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Profile Section */}
-        <div className="bg-slate-100/70 dark:bg-neutral-800/50 backdrop-blur-sm border border-neutral-300 dark:border-neutral-700 rounded-xl p-6">
-          <h2 className="text-xl font-semibold text-neutral-900 dark:text-neutral-100 mb-6 flex items-center gap-2">
-            <UserIcon className="w-5 h-5 text-orange-500 dark:text-orange-400" />
+        <div className="bg-slate-50/70 dark:bg-[#0a1122] backdrop-blur-sm border border-slate-200 dark:border-slate-800/80 rounded-2xl p-6 shadow-xs">
+          <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-100 mb-6 flex items-center gap-2">
+            <UserIcon className="w-5 h-5 text-sky-500" />
             Profile Information
           </h2>
 
           <div className="flex flex-col items-center mb-6">
             <div className="relative mb-4">
-              <div className="w-32 h-32 rounded-full bg-neutral-100 dark:bg-neutral-700 border-2 border-neutral-300 dark:border-neutral-600 overflow-hidden">
+              <div className="w-32 h-32 rounded-full bg-slate-100 dark:bg-slate-800 border-2 border-slate-200 dark:border-slate-700 overflow-hidden">
                 {profilePic ? (
                   <img src={profilePic} alt="Profile" className="w-full h-full object-cover" />
                 ) : (
-                  <div className="w-full h-full bg-neutral-200 dark:bg-neutral-600 flex items-center justify-center">
-                    <UserIcon className="w-16 h-16 text-neutral-400 dark:text-neutral-500" />
+                  <div className="w-full h-full bg-slate-200 dark:bg-slate-700 flex items-center justify-center">
+                    <UserIcon className="w-16 h-16 text-slate-400 dark:text-slate-500" />
                   </div>
                 )}
               </div>
-              <label className="absolute bottom-0 right-0 bg-neutral-200 dark:bg-neutral-700 p-2 rounded-full border border-neutral-300 dark:border-neutral-600 cursor-pointer hover:bg-neutral-300 dark:hover:bg-neutral-600 transition-colors">
-                <Camera01Icon className="w-5 h-5 text-neutral-700 dark:text-neutral-300" />
+              <label className="absolute bottom-0 right-0 bg-slate-200 dark:bg-slate-700 p-2 rounded-full border border-slate-300 dark:border-slate-600 cursor-pointer hover:bg-slate-300 dark:hover:bg-slate-600 transition-colors">
+                <Camera01Icon className="w-5 h-5 text-slate-700 dark:text-slate-300" />
                 <input
                   type="file"
                   accept="image/*"
@@ -72,34 +72,34 @@ const Account = ({handleTabClick}) => {
                 />
               </label>
             </div>
-            <h3 className="text-xl font-medium text-neutral-900 dark:text-neutral-100 capitalize">{name}</h3>
-            <p className="text-neutral-600 dark:text-neutral-400 text-sm">{email}</p>
+            <h3 className="text-xl font-medium text-slate-900 dark:text-slate-100 capitalize">{name}</h3>
+            <p className="text-slate-500 dark:text-slate-400 text-sm">{email}</p>
           </div>
 
           <div className="space-y-4">
             <div>
-              <label className="text-sm font-medium text-neutral-800 dark:text-neutral-200 mb-2 flex items-center gap-2">
-                <UserIcon className="w-4 h-4 text-neutral-500 dark:text-neutral-400" />
+              <label className="text-sm font-medium text-slate-800 dark:text-slate-200 mb-2 flex items-center gap-2">
+                <UserIcon className="w-4 h-4 text-slate-500 dark:text-slate-400" />
                 Full Name
               </label>
               <input
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="w-full bg-neutral-100 dark:bg-neutral-700/50 border border-neutral-300 dark:border-neutral-600 rounded-lg py-2.5 px-4 text-neutral-900 dark:text-neutral-100 focus:outline-none focus:ring-2 focus:ring-orange-500/50 focus:border-orange-500/30 transition-all"
+                className="w-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl py-2.5 px-4 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-sky-500/50 focus:border-sky-500/30 transition-all"
               />
             </div>
 
             <div>
-              <label className="text-sm font-medium text-neutral-800 dark:text-neutral-200 mb-2 flex items-center gap-2">
-                <Mail01Icon className="w-4 h-4 text-neutral-500 dark:text-neutral-400" />
+              <label className="text-sm font-medium text-slate-800 dark:text-slate-200 mb-2 flex items-center gap-2">
+                <Mail01Icon className="w-4 h-4 text-slate-500 dark:text-slate-400" />
                 Email Address
               </label>
               <input
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full bg-neutral-100 dark:bg-neutral-700/50 border border-neutral-300 dark:border-neutral-600 rounded-lg py-2.5 px-4 text-neutral-900 dark:text-neutral-100 focus:outline-none focus:ring-2 focus:ring-orange-500/50 focus:border-orange-500/30 transition-all"
+                className="w-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl py-2.5 px-4 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-sky-500/50 focus:border-sky-500/30 transition-all"
               />
             </div>
 
@@ -107,7 +107,7 @@ const Account = ({handleTabClick}) => {
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               onClick={handleSaveChanges}
-              className="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white py-3 px-6 rounded-lg shadow-md shadow-orange-500/20 transition-all mt-4 font-medium"
+              className="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-sky-500 to-sky-600 hover:from-sky-400 hover:to-sky-500 text-white py-3 px-6 rounded-xl shadow-md shadow-sky-500/20 transition-all mt-4 font-medium cursor-pointer"
             >
               <FloppyDiskIcon className="w-5 h-5" />
               <span>Save Changes</span>
@@ -118,41 +118,41 @@ const Account = ({handleTabClick}) => {
         {/* Usage Stats Section */}
         <div className="lg:col-span-2 space-y-6">
           {/* Message Limit */}
-          <div className="bg-slate-100/70 dark:bg-neutral-800/50 backdrop-blur-sm border border-neutral-300 dark:border-neutral-700 rounded-xl p-6">
-            <h2 className="text-xl font-semibold text-neutral-900 dark:text-neutral-100 mb-4 flex items-center gap-2">
-              <Message01Icon className="w-5 h-5 text-orange-500 dark:text-orange-400" />
+          <div className="bg-slate-50/70 dark:bg-[#0a1122] backdrop-blur-sm border border-slate-200 dark:border-slate-800/80 rounded-2xl p-6 shadow-xs">
+            <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-100 mb-4 flex items-center gap-2">
+              <Message01Icon className="w-5 h-5 text-sky-500" />
               Message Usage
             </h2>
             
             <div className="mb-4">
-              <div className="flex justify-between text-sm text-neutral-600 dark:text-neutral-400 mb-1">
+              <div className="flex justify-between text-sm text-slate-500 dark:text-slate-400 mb-1">
                 <span>{messageLimit.used.toLocaleString()} messages used</span>
                 <span>{messageLimit.total.toLocaleString()} total limit</span>
               </div>
-              <div className="w-full bg-neutral-200 dark:bg-neutral-700 rounded-full h-2.5">
+              <div className="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-2.5">
                 <div
-                  className="bg-gradient-to-r from-orange-500 to-amber-500 h-2.5 rounded-full"
+                  className="bg-gradient-to-r from-sky-500 to-sky-600 h-2.5 rounded-full"
                   style={{ width: `${(messageLimit.used / messageLimit.total) * 100}%` }}
                 ></div>
               </div>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div className="bg-neutral-100 dark:bg-neutral-700/50 border border-neutral-300 dark:border-neutral-600 rounded-lg p-4">
-                <h3 className="text-sm text-neutral-600 dark:text-neutral-400 mb-1">Daily Average</h3>
-                <p className="text-xl font-semibold text-neutral-900 dark:text-neutral-100">
+              <div className="bg-slate-100 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-4">
+                <h3 className="text-sm text-slate-500 dark:text-slate-400 mb-1">Daily Average</h3>
+                <p className="text-xl font-semibold text-slate-900 dark:text-slate-100">
                   {Math.round(messageLimit.used / 30)}
                 </p>
               </div>
-              <div className="bg-neutral-100 dark:bg-neutral-700/50 border border-neutral-300 dark:border-neutral-600 rounded-lg p-4">
-                <h3 className="text-sm text-neutral-600 dark:text-neutral-400 mb-1">Remaining</h3>
-                <p className="text-xl font-semibold text-neutral-900 dark:text-neutral-100">
+              <div className="bg-slate-100 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-4">
+                <h3 className="text-sm text-slate-500 dark:text-slate-400 mb-1">Remaining</h3>
+                <p className="text-xl font-semibold text-slate-900 dark:text-slate-100">
                   {(messageLimit.total - messageLimit.used).toLocaleString()}
                 </p>
               </div>
-              <div className="bg-neutral-100 dark:bg-neutral-700/50 border border-neutral-300 dark:border-neutral-600 rounded-lg p-4">
-                <h3 className="text-sm text-neutral-600 dark:text-neutral-400 mb-1">Reset Date</h3>
-                <p className="text-xl font-semibold text-neutral-900 dark:text-neutral-100">
+              <div className="bg-slate-100 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-4">
+                <h3 className="text-sm text-slate-500 dark:text-slate-400 mb-1">Reset Date</h3>
+                <p className="text-xl font-semibold text-slate-900 dark:text-slate-100">
                   {new Date(new Date().setMonth(new Date().getMonth() + 1)).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
                 </p>
               </div>
@@ -160,14 +160,14 @@ const Account = ({handleTabClick}) => {
           </div>
 
           {/* Plan Information */}
-          <div className="bg-slate-100/70 dark:bg-neutral-800/50 backdrop-blur-sm border border-neutral-300 dark:border-neutral-700 rounded-xl p-6">
-            <h2 className="text-xl font-semibold text-neutral-900 dark:text-neutral-100 mb-4">Current Plan</h2>
+          <div className="bg-slate-50/70 dark:bg-[#0a1122] backdrop-blur-sm border border-slate-200 dark:border-slate-800/80 rounded-2xl p-6 shadow-xs">
+            <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-100 mb-4">Current Plan</h2>
             <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
               <div>
-                <h3 className="text-lg font-medium text-neutral-900 dark:text-neutral-100 capitalize">
+                <h3 className="text-lg font-medium text-slate-900 dark:text-slate-100 capitalize">
                   {user?.plan?.plans[0]?.planId?.name || 'Free'} Plan
                 </h3>
-                <p className="text-neutral-600 dark:text-neutral-400 text-sm">
+                <p className="text-slate-500 dark:text-slate-400 text-sm">
                   {user?.plan?.plans[0]?.planId?.name === 'Pro' ? 'All features included' : 'Limited features'}
                 </p>
               </div>
@@ -176,14 +176,14 @@ const Account = ({handleTabClick}) => {
                   onClick={() => handleTabClick('plan-details')}
                   whileHover={{ scale: 1.03 }}
                   whileTap={{ scale: 0.97 }}
-                  className="px-4 py-2 bg-neutral-100 dark:bg-neutral-700 hover:bg-neutral-200 dark:hover:bg-neutral-600 text-neutral-700 dark:text-neutral-300 rounded-lg transition-colors"
+                  className="px-4 py-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 rounded-xl transition-colors cursor-pointer"
                 >
                   View Plan Details
                 </motion.button>
                 <motion.button
                   whileHover={{ scale: 1.03 }}
                   whileTap={{ scale: 0.97 }}
-                  className="px-4 py-2 bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white rounded-lg shadow-md shadow-orange-500/20 transition-all font-medium"
+                  className="px-4 py-2 bg-gradient-to-r from-sky-500 to-sky-600 hover:from-sky-400 hover:to-sky-500 text-white rounded-xl shadow-md shadow-sky-500/20 transition-all font-medium cursor-pointer"
                 >
                   Upgrade Plan
                 </motion.button>

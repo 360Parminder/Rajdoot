@@ -70,10 +70,10 @@ const costBreakdownData = [
 ];
 
 const carrierHealthData = [
-  { name: 'Jio India (+91)', deliverability: 99.4, color: '#f97316' },
-  { name: 'Airtel India (+91)', deliverability: 98.9, color: '#fb923c' },
-  { name: 'AT&T US (+1)', deliverability: 98.5, color: '#fdba74' },
-  { name: 'Vodafone UK (+44)', deliverability: 97.8, color: '#ea580c' },
+  { name: 'Jio India (+91)', deliverability: 99.4, color: '#0ea5e9' },
+  { name: 'Airtel India (+91)', deliverability: 98.9, color: '#38bdf8' },
+  { name: 'AT&T US (+1)', deliverability: 98.5, color: '#7dd3fc' },
+  { name: 'Vodafone UK (+44)', deliverability: 97.8, color: '#0284c7' },
 ];
 
 const recentFailedMessages = [
@@ -124,32 +124,32 @@ const ApiAnalytics = () => {
   };
 
   return (
-    <div className="p-6 bg-slate-50 dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100 min-h-screen rounded-2xl space-y-8">
+    <div className="p-6 bg-white dark:bg-[#070c18] text-slate-900 dark:text-slate-100 min-h-screen rounded-2xl space-y-8">
       {/* Header & Controls */}
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-neutral-200 dark:border-neutral-800 pb-6">
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-slate-200 dark:border-slate-800 pb-6">
         <div>
           <div className="flex items-center gap-2">
-            <BarChartIcon className="w-8 h-8 text-orange-500" />
-            <h1 className="text-3xl font-bold text-neutral-900 dark:text-neutral-100">
+            <BarChartIcon className="w-8 h-8 text-sky-500" />
+            <h1 className="text-3xl font-bold text-slate-900 dark:text-slate-100">
               API Analytics & Deliverability
             </h1>
           </div>
-          <p className="text-neutral-600 dark:text-neutral-400 mt-1 max-w-2xl">
+          <p className="text-slate-500 dark:text-slate-400 mt-1 max-w-2xl">
             Real-time monitoring of message deliverability, call connectivity, latency, error codes, and cost breakdown.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
           {/* Time Range Selector */}
-          <div className="flex items-center bg-slate-200/80 dark:bg-neutral-800 p-1 rounded-xl border border-neutral-300 dark:border-neutral-700">
+          <div className="flex items-center bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200 dark:border-slate-700">
             {['24h', '7d', '30d'].map((range) => (
               <button
                 key={range}
                 onClick={() => setTimeRange(range)}
                 className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-all ${
                   timeRange === range
-                    ? 'bg-orange-500 text-white shadow-sm'
-                    : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-200'
+                    ? 'bg-sky-500 text-white shadow-xs'
+                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
                 }`}
               >
                 {range.toUpperCase()}
@@ -161,7 +161,7 @@ const ApiAnalytics = () => {
           <select
             value={selectedService}
             onChange={(e) => setSelectedService(e.target.value)}
-            className="bg-slate-200/80 dark:bg-neutral-800 border border-neutral-300 dark:border-neutral-700 text-neutral-800 dark:text-neutral-200 text-xs font-semibold rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-orange-500/50"
+            className="bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 text-xs font-semibold rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500/50"
           >
             <option value="all">All Services</option>
             <option value="sms">SMS API</option>
@@ -174,10 +174,10 @@ const ApiAnalytics = () => {
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.97 }}
             onClick={handleRefresh}
-            className="flex items-center gap-1.5 p-2 bg-slate-200/80 dark:bg-neutral-800 border border-neutral-300 dark:border-neutral-700 text-neutral-700 dark:text-neutral-300 hover:text-orange-500 rounded-xl transition-all"
+            className="flex items-center gap-1.5 p-2 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:text-sky-500 rounded-xl transition-all"
             title="Refresh analytics data"
           >
-            <RefreshIcon size={18} className={loading ? 'animate-spin text-orange-500' : ''} />
+            <RefreshIcon size={18} className={loading ? 'animate-spin text-sky-500' : ''} />
           </motion.button>
         </div>
       </div>
@@ -187,16 +187,16 @@ const ApiAnalytics = () => {
         {/* Card 1: Messages Sent */}
         <motion.div
           whileHover={{ y: -3 }}
-          className="bg-slate-100/80 dark:bg-neutral-800/50 backdrop-blur-sm border border-neutral-300 dark:border-neutral-700/80 rounded-2xl p-4 shadow-sm"
+          className="bg-slate-50/70 dark:bg-[#0a1122] backdrop-blur-sm border border-slate-200 dark:border-slate-800/80 rounded-2xl p-4 shadow-xs"
         >
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-neutral-500 dark:text-neutral-400 uppercase tracking-wider">Messages Sent ({timeRange})</span>
-            <div className="p-2 rounded-xl bg-orange-500/10 text-orange-500 border border-orange-500/20">
+            <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Messages Sent ({timeRange})</span>
+            <div className="p-2 rounded-xl bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20">
               <SentIcon size={18} />
             </div>
           </div>
           <div className="mt-3">
-            <span className="text-2xl font-extrabold text-neutral-900 dark:text-neutral-100">{overview?.messagesSent}</span>
+            <span className="text-2xl font-extrabold text-slate-900 dark:text-slate-100">{overview?.messagesSent}</span>
             <div className="flex items-center gap-1 text-xs text-emerald-600 dark:text-emerald-400 font-semibold mt-1">
               <ChartIncreaseIcon size={14} />
               <span>{overview?.messagesTrend}</span>
@@ -266,11 +266,11 @@ const ApiAnalytics = () => {
         {/* Card 5: Total Spend */}
         <motion.div
           whileHover={{ y: -3 }}
-          className="bg-slate-100/80 dark:bg-neutral-800/50 backdrop-blur-sm border border-neutral-300 dark:border-neutral-700/80 rounded-2xl p-4 shadow-sm"
+          className="bg-slate-50/70 dark:bg-[#0a1122] backdrop-blur-sm border border-slate-200 dark:border-slate-800/80 rounded-2xl p-4 shadow-xs"
         >
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-neutral-500 dark:text-neutral-400 uppercase tracking-wider">Total Spend ({timeRange})</span>
-            <div className="p-2 rounded-xl bg-purple-500/10 text-purple-500 border border-purple-500/20">
+            <div className="p-2 rounded-xl bg-sky-500/10 text-sky-500 border border-sky-500/20">
               <CreditCardIcon size={18} />
             </div>
           </div>
@@ -285,17 +285,17 @@ const ApiAnalytics = () => {
         {/* Card 6: Deliverability Health Score */}
         <motion.div
           whileHover={{ y: -3 }}
-          className="bg-slate-100/80 dark:bg-neutral-800/50 backdrop-blur-sm border border-neutral-300 dark:border-neutral-700/80 rounded-2xl p-4 shadow-sm"
+          className="bg-slate-50/70 dark:bg-[#0a1122] backdrop-blur-sm border border-slate-200 dark:border-slate-800/80 rounded-2xl p-4 shadow-xs"
         >
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-neutral-500 dark:text-neutral-400 uppercase tracking-wider">Health Score</span>
-            <div className="p-2 rounded-xl bg-orange-500/10 text-orange-500 border border-orange-500/20">
+            <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Health Score</span>
+            <div className="p-2 rounded-xl bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20">
               <SecurityCheckIcon size={18} />
             </div>
           </div>
           <div className="mt-3">
-            <span className="text-2xl font-extrabold text-neutral-900 dark:text-neutral-100">{overview?.healthScore}</span>
-            <div className="flex items-center gap-1 text-xs text-orange-600 dark:text-orange-400 font-semibold mt-1">
+            <span className="text-2xl font-extrabold text-slate-900 dark:text-slate-100">{overview?.healthScore}</span>
+            <div className="flex items-center gap-1 text-xs text-sky-600 dark:text-sky-400 font-semibold mt-1">
               <span className="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
               <span>{overview?.healthStatus}</span>
             </div>
@@ -306,16 +306,16 @@ const ApiAnalytics = () => {
       {/* MIDDLE ROW: 4 Charts */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Chart 1: Messages Over Time by Status */}
-        <div className="bg-slate-100/80 dark:bg-neutral-800/50 backdrop-blur-sm border border-neutral-300 dark:border-neutral-700/80 rounded-2xl p-6 shadow-sm">
+        <div className="bg-slate-50/70 dark:bg-[#0a1122] backdrop-blur-sm border border-slate-200 dark:border-slate-800/80 rounded-2xl p-6 shadow-xs">
           <div className="flex items-center justify-between mb-4">
             <div>
-              <h3 className="text-lg font-bold text-neutral-900 dark:text-neutral-100 flex items-center gap-2">
-                <SentIcon className="w-5 h-5 text-orange-500" />
+              <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2">
+                <SentIcon className="w-5 h-5 text-sky-500" />
                 Messages Over Time
               </h3>
-              <p className="text-xs text-neutral-500 dark:text-neutral-400">Breakdown by Delivered, Failed, and Queued status</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400">Breakdown by Delivered, Failed, and Queued status</p>
             </div>
-            <span className="text-xs font-medium px-2.5 py-1 bg-orange-500/10 text-orange-500 border border-orange-500/20 rounded-full">
+            <span className="text-xs font-medium px-2.5 py-1 bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20 rounded-full">
               24 Hour View
             </span>
           </div>
@@ -325,16 +325,16 @@ const ApiAnalytics = () => {
               <AreaChart data={messagesTimeData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
                 <defs>
                   <linearGradient id="colorDelivered" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#f97316" stopOpacity={0.4}/>
-                    <stop offset="95%" stopColor="#f97316" stopOpacity={0.0}/>
+                    <stop offset="5%" stopColor="#0ea5e9" stopOpacity={0.4}/>
+                    <stop offset="95%" stopColor="#0ea5e9" stopOpacity={0.0}/>
                   </linearGradient>
                   <linearGradient id="colorFailed" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="5%" stopColor="#ef4444" stopOpacity={0.4}/>
                     <stop offset="95%" stopColor="#ef4444" stopOpacity={0.0}/>
                   </linearGradient>
                   <linearGradient id="colorQueued" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#eab308" stopOpacity={0.4}/>
-                    <stop offset="95%" stopColor="#eab308" stopOpacity={0.0}/>
+                    <stop offset="5%" stopColor="#38bdf8" stopOpacity={0.4}/>
+                    <stop offset="95%" stopColor="#38bdf8" stopOpacity={0.0}/>
                   </linearGradient>
                 </defs>
                 <CartesianGrid strokeDasharray="3 3" opacity={0.15} />
@@ -342,24 +342,24 @@ const ApiAnalytics = () => {
                 <YAxis stroke="#888888" fontSize={12} tickLine={false} />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: 'rgba(24, 24, 27, 0.95)',
-                    borderColor: '#3f3f46',
+                    backgroundColor: 'rgba(10, 17, 34, 0.95)',
+                    borderColor: 'rgba(56, 189, 248, 0.2)',
                     borderRadius: '12px',
                     color: '#fff',
                     fontSize: '12px'
                   }}
                 />
                 <Legend iconType="circle" wrapperStyle={{ paddingTop: '10px', fontSize: '12px' }} />
-                <Area type="monotone" dataKey="delivered" name="Delivered" stroke="#f97316" strokeWidth={2} fillOpacity={1} fill="url(#colorDelivered)" />
+                <Area type="monotone" dataKey="delivered" name="Delivered" stroke="#0ea5e9" strokeWidth={2} fillOpacity={1} fill="url(#colorDelivered)" />
                 <Area type="monotone" dataKey="failed" name="Failed" stroke="#ef4444" strokeWidth={2} fillOpacity={1} fill="url(#colorFailed)" />
-                <Area type="monotone" dataKey="queued" name="Queued" stroke="#eab308" strokeWidth={2} fillOpacity={1} fill="url(#colorQueued)" />
+                <Area type="monotone" dataKey="queued" name="Queued" stroke="#38bdf8" strokeWidth={2} fillOpacity={1} fill="url(#colorQueued)" />
               </AreaChart>
             </ResponsiveContainer>
           </div>
         </div>
 
         {/* Chart 2: Calls Over Time by Direction & Status */}
-        <div className="bg-slate-100/80 dark:bg-neutral-800/50 backdrop-blur-sm border border-neutral-300 dark:border-neutral-700/80 rounded-2xl p-6 shadow-sm">
+        <div className="bg-slate-50/70 dark:bg-[#0a1122] backdrop-blur-sm border border-slate-200 dark:border-slate-800/80 rounded-2xl p-6 shadow-xs">
           <div className="flex items-center justify-between mb-4">
             <div>
               <h3 className="text-lg font-bold text-neutral-900 dark:text-neutral-100 flex items-center gap-2">
@@ -389,8 +389,8 @@ const ApiAnalytics = () => {
                   }}
                 />
                 <Legend iconType="square" wrapperStyle={{ paddingTop: '10px', fontSize: '12px' }} />
-                <Bar dataKey="inboundConnected" name="Inbound Connected" fill="#f97316" radius={[4, 4, 0, 0]} />
-                <Bar dataKey="outboundConnected" name="Outbound Connected" fill="#fb923c" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="inboundConnected" name="Inbound Connected" fill="#0284c7" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="outboundConnected" name="Outbound Connected" fill="#38bdf8" radius={[4, 4, 0, 0]} />
                 <Bar dataKey="inboundFailed" name="Inbound Failed" fill="#ef4444" radius={[4, 4, 0, 0]} />
                 <Bar dataKey="outboundFailed" name="Outbound Failed" fill="#dc2626" radius={[4, 4, 0, 0]} />
               </BarChart>
@@ -399,7 +399,7 @@ const ApiAnalytics = () => {
         </div>
 
         {/* Chart 3: Delivery & Top Error Codes */}
-        <div className="bg-slate-100/80 dark:bg-neutral-800/50 backdrop-blur-sm border border-neutral-300 dark:border-neutral-700/80 rounded-2xl p-6 shadow-sm">
+        <div className="bg-slate-50/70 dark:bg-[#0a1122] backdrop-blur-sm border border-slate-200 dark:border-slate-800/80 rounded-2xl p-6 shadow-xs">
           <div className="flex items-center justify-between mb-4">
             <div>
               <h3 className="text-lg font-bold text-neutral-900 dark:text-neutral-100 flex items-center gap-2">
@@ -426,9 +426,9 @@ const ApiAnalytics = () => {
                   }}
                   formatter={(value, name, props) => [`${value} occurrences`, props.payload.description]}
                 />
-                <Bar dataKey="count" name="Occurrences" fill="#ea580c" radius={[0, 6, 6, 0]}>
+                <Bar dataKey="count" name="Occurrences" fill="#0ea5e9" radius={[0, 6, 6, 0]}>
                   {topErrorCodesData.map((entry, index) => (
-                    <Cell key={`cell-${index}`} fill={index === 0 ? '#ef4444' : '#f97316'} />
+                    <Cell key={`cell-${index}`} fill={index === 0 ? '#ef4444' : '#0284c7'} />
                   ))}
                 </Bar>
               </BarChart>
@@ -437,14 +437,14 @@ const ApiAnalytics = () => {
         </div>
 
         {/* Chart 4: Cost Breakdown by Subaccount & Product */}
-        <div className="bg-slate-100/80 dark:bg-neutral-800/50 backdrop-blur-sm border border-neutral-300 dark:border-neutral-700/80 rounded-2xl p-6 shadow-sm">
+        <div className="bg-slate-50/70 dark:bg-[#0a1122] backdrop-blur-sm border border-slate-200 dark:border-slate-800/80 rounded-2xl p-6 shadow-xs">
           <div className="flex items-center justify-between mb-4">
             <div>
-              <h3 className="text-lg font-bold text-neutral-900 dark:text-neutral-100 flex items-center gap-2">
-                <CreditCardIcon className="w-5 h-5 text-orange-500" />
+              <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2">
+                <CreditCardIcon className="w-5 h-5 text-sky-500" />
                 Cost Breakdown by Subaccount ($)
               </h3>
-              <p className="text-xs text-neutral-500 dark:text-neutral-400">Stacked cost allocation across services</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400">Stacked cost allocation across services</p>
             </div>
           </div>
 
@@ -456,18 +456,18 @@ const ApiAnalytics = () => {
                 <YAxis stroke="#888888" fontSize={12} tickLine={false} />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: 'rgba(24, 24, 27, 0.95)',
-                    borderColor: '#3f3f46',
+                    backgroundColor: 'rgba(10, 17, 34, 0.95)',
+                    borderColor: 'rgba(56, 189, 248, 0.2)',
                     borderRadius: '12px',
                     color: '#fff',
                     fontSize: '12px'
                   }}
                 />
                 <Legend iconType="circle" wrapperStyle={{ paddingTop: '10px', fontSize: '12px' }} />
-                <Bar dataKey="smsCost" name="SMS API ($)" stackId="a" fill="#f97316" />
-                <Bar dataKey="voiceCost" name="Voice API ($)" stackId="a" fill="#fb923c" />
-                <Bar dataKey="otpCost" name="OTP API ($)" stackId="a" fill="#fdba74" />
-                <Bar dataKey="whatsappCost" name="WhatsApp ($)" stackId="a" fill="#c2410c" />
+                <Bar dataKey="smsCost" name="SMS API ($)" stackId="a" fill="#0ea5e9" />
+                <Bar dataKey="voiceCost" name="Voice API ($)" stackId="a" fill="#38bdf8" />
+                <Bar dataKey="otpCost" name="OTP API ($)" stackId="a" fill="#7dd3fc" />
+                <Bar dataKey="whatsappCost" name="WhatsApp ($)" stackId="a" fill="#0284c7" />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -477,9 +477,9 @@ const ApiAnalytics = () => {
       {/* BOTTOM ROW: 4 Tables & Lists */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Table 1: Recent Failed Messages */}
-        <div className="bg-slate-100/80 dark:bg-neutral-800/50 backdrop-blur-sm border border-neutral-300 dark:border-neutral-700/80 rounded-2xl p-6 shadow-sm">
+        <div className="bg-slate-50/70 dark:bg-[#0a1122] backdrop-blur-sm border border-slate-200 dark:border-slate-800/80 rounded-2xl p-6 shadow-xs">
           <div className="flex items-center justify-between mb-4">
-            <h3 className="text-lg font-bold text-neutral-900 dark:text-neutral-100 flex items-center gap-2">
+            <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2">
               <CancelCircleIcon className="w-5 h-5 text-red-500" />
               Recent Failed Messages
             </h3>
@@ -490,7 +490,7 @@ const ApiAnalytics = () => {
 
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-slate-200/70 dark:bg-neutral-700/40 text-neutral-700 dark:text-neutral-300 uppercase tracking-wider font-semibold">
+              <thead className="bg-slate-100 dark:bg-slate-800/60 text-slate-700 dark:text-slate-300 uppercase tracking-wider font-semibold">
                 <tr>
                   <th className="py-2.5 px-3 rounded-l-lg">Recipient</th>
                   <th className="py-2.5 px-3">Error Code</th>
@@ -498,17 +498,17 @@ const ApiAnalytics = () => {
                   <th className="py-2.5 px-3 rounded-r-lg">Time</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-neutral-200 dark:divide-neutral-700/50">
+              <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
                 {recentFailedMessages.map((msg) => (
-                  <tr key={msg.id} className="hover:bg-slate-200/50 dark:hover:bg-neutral-700/30 transition-colors">
-                    <td className="py-3 px-3 font-mono font-medium text-neutral-900 dark:text-neutral-100">{msg.number}</td>
+                  <tr key={msg.id} className="hover:bg-slate-100/50 dark:hover:bg-slate-800/30 transition-colors">
+                    <td className="py-3 px-3 font-mono font-medium text-slate-900 dark:text-slate-100">{msg.number}</td>
                     <td className="py-3 px-3">
                       <span className="px-2 py-0.5 rounded bg-red-500/10 text-red-600 dark:text-red-400 font-mono font-semibold border border-red-500/20">
                         {msg.errorCode}
                       </span>
                     </td>
-                    <td className="py-3 px-3 text-neutral-600 dark:text-neutral-400">{msg.carrier}</td>
-                    <td className="py-3 px-3 text-neutral-500 dark:text-neutral-400">{msg.timestamp}</td>
+                    <td className="py-3 px-3 text-slate-600 dark:text-slate-400">{msg.carrier}</td>
+                    <td className="py-3 px-3 text-slate-500 dark:text-slate-400">{msg.timestamp}</td>
                   </tr>
                 ))}
               </tbody>
@@ -517,20 +517,20 @@ const ApiAnalytics = () => {
         </div>
 
         {/* Table 2: Recent Low-Quality / Failed Calls */}
-        <div className="bg-slate-100/80 dark:bg-neutral-800/50 backdrop-blur-sm border border-neutral-300 dark:border-neutral-700/80 rounded-2xl p-6 shadow-sm">
+        <div className="bg-slate-50/70 dark:bg-[#0a1122] backdrop-blur-sm border border-slate-200 dark:border-slate-800/80 rounded-2xl p-6 shadow-xs">
           <div className="flex items-center justify-between mb-4">
-            <h3 className="text-lg font-bold text-neutral-900 dark:text-neutral-100 flex items-center gap-2">
-              <CallIcon className="w-5 h-5 text-amber-500" />
+            <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2">
+              <CallIcon className="w-5 h-5 text-sky-500" />
               Recent Failed / Low-Quality Calls
             </h3>
-            <span className="text-xs font-semibold text-amber-500 bg-amber-500/10 px-2.5 py-1 rounded-full border border-amber-500/20">
+            <span className="text-xs font-semibold text-sky-600 dark:text-sky-400 bg-sky-500/10 px-2.5 py-1 rounded-full border border-sky-500/20">
               PDD & MOS Monitor
             </span>
           </div>
 
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-slate-200/70 dark:bg-neutral-700/40 text-neutral-700 dark:text-neutral-300 uppercase tracking-wider font-semibold">
+              <thead className="bg-slate-100 dark:bg-slate-800/60 text-slate-700 dark:text-slate-300 uppercase tracking-wider font-semibold">
                 <tr>
                   <th className="py-2.5 px-3 rounded-l-lg">Number</th>
                   <th className="py-2.5 px-3">PDD</th>
@@ -538,13 +538,13 @@ const ApiAnalytics = () => {
                   <th className="py-2.5 px-3 rounded-r-lg">Issue</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-neutral-200 dark:divide-neutral-700/50">
+              <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
                 {recentLowQualityCalls.map((call) => (
-                  <tr key={call.sid} className="hover:bg-slate-200/50 dark:hover:bg-neutral-700/30 transition-colors">
-                    <td className="py-3 px-3 font-mono font-medium text-neutral-900 dark:text-neutral-100">{call.number}</td>
-                    <td className="py-3 px-3 font-mono text-amber-600 dark:text-amber-400 font-semibold">{call.pdd}</td>
-                    <td className="py-3 px-3 font-medium text-neutral-700 dark:text-neutral-300">{call.mos}</td>
-                    <td className="py-3 px-3 text-neutral-500 dark:text-neutral-400">{call.reason}</td>
+                  <tr key={call.sid} className="hover:bg-slate-100/50 dark:hover:bg-slate-800/30 transition-colors">
+                    <td className="py-3 px-3 font-mono font-medium text-slate-900 dark:text-slate-100">{call.number}</td>
+                    <td className="py-3 px-3 font-mono text-sky-600 dark:text-sky-400 font-semibold">{call.pdd}</td>
+                    <td className="py-3 px-3 font-medium text-slate-700 dark:text-slate-300">{call.mos}</td>
+                    <td className="py-3 px-3 text-slate-500 dark:text-slate-400">{call.reason}</td>
                   </tr>
                 ))}
               </tbody>
@@ -553,20 +553,20 @@ const ApiAnalytics = () => {
         </div>
 
         {/* Table 3: Top Phone Numbers by Volume & Cost */}
-        <div className="bg-slate-100/80 dark:bg-neutral-800/50 backdrop-blur-sm border border-neutral-300 dark:border-neutral-700/80 rounded-2xl p-6 shadow-sm">
+        <div className="bg-slate-50/70 dark:bg-[#0a1122] backdrop-blur-sm border border-slate-200 dark:border-slate-800/80 rounded-2xl p-6 shadow-xs">
           <div className="flex items-center justify-between mb-4">
-            <h3 className="text-lg font-bold text-neutral-900 dark:text-neutral-100 flex items-center gap-2">
-              <ComputerTerminal01Icon className="w-5 h-5 text-orange-500" />
+            <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2">
+              <ComputerTerminal01Icon className="w-5 h-5 text-sky-500" />
               Top Phone Numbers by Volume & Cost
             </h3>
-            <span className="text-xs font-semibold text-orange-500 bg-orange-500/10 px-2.5 py-1 rounded-full border border-orange-500/20">
+            <span className="text-xs font-semibold text-sky-600 dark:text-sky-400 bg-sky-500/10 px-2.5 py-1 rounded-full border border-sky-500/20">
               Usage Leaderboard
             </span>
           </div>
 
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-slate-200/70 dark:bg-neutral-700/40 text-neutral-700 dark:text-neutral-300 uppercase tracking-wider font-semibold">
+              <thead className="bg-slate-100 dark:bg-slate-800/60 text-slate-700 dark:text-slate-300 uppercase tracking-wider font-semibold">
                 <tr>
                   <th className="py-2.5 px-3 rounded-l-lg">Sender Number</th>
                   <th className="py-2.5 px-3">Country</th>
@@ -575,14 +575,14 @@ const ApiAnalytics = () => {
                   <th className="py-2.5 px-3 rounded-r-lg">Total Cost</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-neutral-200 dark:divide-neutral-700/50">
+              <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
                 {topPhoneNumbers.map((item, idx) => (
-                  <tr key={idx} className="hover:bg-slate-200/50 dark:hover:bg-neutral-700/30 transition-colors">
-                    <td className="py-3 px-3 font-mono font-medium text-neutral-900 dark:text-neutral-100">{item.number}</td>
-                    <td className="py-3 px-3 text-neutral-700 dark:text-neutral-300">{item.country}</td>
-                    <td className="py-3 px-3 font-semibold text-neutral-800 dark:text-neutral-200">{item.volume}</td>
+                  <tr key={idx} className="hover:bg-slate-100/50 dark:hover:bg-slate-800/30 transition-colors">
+                    <td className="py-3 px-3 font-mono font-medium text-slate-900 dark:text-slate-100">{item.number}</td>
+                    <td className="py-3 px-3 text-slate-700 dark:text-slate-300">{item.country}</td>
+                    <td className="py-3 px-3 font-semibold text-slate-800 dark:text-slate-200">{item.volume}</td>
                     <td className="py-3 px-3 text-emerald-600 dark:text-emerald-400 font-semibold">{item.rate}</td>
-                    <td className="py-3 px-3 font-mono font-bold text-orange-600 dark:text-orange-400">{item.cost}</td>
+                    <td className="py-3 px-3 font-mono font-bold text-sky-600 dark:text-sky-400">{item.cost}</td>
                   </tr>
                 ))}
               </tbody>
@@ -591,10 +591,10 @@ const ApiAnalytics = () => {
         </div>
 
         {/* List 4: Active Alerts from Debugger/Monitor */}
-        <div className="bg-slate-100/80 dark:bg-neutral-800/50 backdrop-blur-sm border border-neutral-300 dark:border-neutral-700/80 rounded-2xl p-6 shadow-sm">
+        <div className="bg-slate-50/70 dark:bg-[#0a1122] backdrop-blur-sm border border-slate-200 dark:border-slate-800/80 rounded-2xl p-6 shadow-xs">
           <div className="flex items-center justify-between mb-4">
-            <h3 className="text-lg font-bold text-neutral-900 dark:text-neutral-100 flex items-center gap-2">
-              <SecurityCheckIcon className="w-5 h-5 text-orange-500" />
+            <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2">
+              <SecurityCheckIcon className="w-5 h-5 text-sky-500" />
               Active Debugger & Monitor Alerts
             </h3>
             <span className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-full border border-emerald-500/20 flex items-center gap-1">
@@ -607,7 +607,7 @@ const ApiAnalytics = () => {
             {activeAlerts.map((alert) => (
               <div
                 key={alert.id}
-                className="p-3.5 rounded-xl border bg-slate-50 dark:bg-neutral-800/80 flex items-start gap-3 transition-all hover:border-neutral-400 dark:hover:border-neutral-600"
+                className="p-3.5 rounded-xl border bg-slate-50 dark:bg-[#070c18] border-slate-200 dark:border-slate-800 flex items-start gap-3 transition-all hover:border-slate-300 dark:hover:border-slate-700"
               >
                 <div className={`px-2 py-0.5 text-[10px] font-bold rounded uppercase tracking-wider border ${alert.color}`}>
                   {alert.level}

@@ -1,262 +1,169 @@
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import {
-  BarChartIcon,
-  SmartPhone01Icon,
-  FlashIcon,
-  Layers01Icon,
-  SparklesIcon,
-  UserGroupIcon,
-  Tick01Icon,
-  PlusSignIcon,
-  MinusSignIcon,
   ArrowRight01Icon,
-  CheckmarkCircle02Icon
+  Tick01Icon,
+  Key01Icon,
+  FlashIcon,
+  Shield01Icon,
+  BarChartIcon,
+  Clock01Icon,
+  ComputerTerminal01Icon,
+  CreditCardIcon,
+  CancelCircleIcon,
+  RefreshIcon,
+  Layers01Icon,
 } from 'hugeicons-react';
 import PaymentComponent from '../components/PaymentComponent';
 import { useAuth } from '../hooks/useAuth';
-import { usePlans } from '../hooks/fetchPlans';
 
-const PLANS_DATA = [
+const CALC_TIERS = {
+  INDIVIDUAL: {
+    id: 'explore',
+    name: 'Explore',
+    basePrice: 0,
+    desc: 'For developers testing OTP flows and local sandbox integrations.',
+    includes: ['2 API keys', '1,000 test OTPs', 'Sandbox webhooks', 'Basic logs'],
+  },
+  TEAM: {
+    id: 'build',
+    name: 'Build',
+    basePrice: 29,
+    desc: 'For growing apps dispatching production OTPs and alerts.',
+    includes: ['10 API keys', '15 carrier routes', 'DLT auto-scrub', 'Live analytics'],
+  },
+  BUSINESS: {
+    id: 'operate',
+    name: 'Operate',
+    basePrice: 99,
+    desc: 'For high-volume teams needing multi-carrier failover.',
+    includes: ['50 API keys', 'Priority routing', 'Signed webhooks', '24/7 support'],
+  },
+  ENTERPRISE: {
+    id: 'orchestrate',
+    name: 'Orchestrate',
+    basePrice: 299,
+    desc: 'Dedicated throughput, custom SLAs, and private routes.',
+    includes: ['Unlimited keys', 'Dedicated SMPP', 'Custom SLA', 'Account engineer'],
+  },
+};
+
+const TIER_CARDS = [
   {
-    id: 'plus',
-    name: 'Plus',
-    price: '$19',
-    period: '/month',
-    ctaText: 'Start Trial',
-    isPopular: false,
-    buttonStyle: 'secondary',
+    id: 'explore',
+    label: 'EXPLORE',
+    price: '$0',
+    period: 'per month',
+    desc: 'Discover how fast Rajdoot delivers OTPs in your app',
+    features: [
+      '2 active API keys',
+      '1,000 OTPs / month',
+      '3 carrier routes',
+      'Basic delivery logs',
+      'Community support',
+    ],
+    cta: 'Get Started',
+    popular: false,
   },
   {
-    id: 'business',
-    name: 'Business',
-    price: '$79',
-    period: '/month',
-    ctaText: 'Start Trial',
-    isPopular: true,
-    badge: 'Popular',
-    buttonStyle: 'primary',
+    id: 'build',
+    label: 'BUILD',
+    price: '$29',
+    period: 'per month',
+    desc: 'For startups and small teams shipping production alerts',
+    features: [
+      '10 active API keys',
+      '25,000 OTPs / month',
+      '15 carrier routes',
+      'DLT template scrub',
+      'Live analytics',
+      'Priority support',
+    ],
+    cta: 'Start Building',
+    popular: false,
   },
   {
-    id: 'scale',
-    name: 'Scale',
-    price: '$279',
-    period: '/month',
-    ctaText: 'Book Demo',
-    isPopular: false,
-    buttonStyle: 'secondary',
+    id: 'operate',
+    label: 'OPERATE',
+    price: '$99',
+    period: 'per month',
+    desc: 'For teams running high-throughput messaging at scale',
+    features: [
+      '50 active API keys',
+      '250,000 OTPs / month',
+      'Multi-carrier failover',
+      'Signed DLR webhooks',
+      'Team permissions',
+      'Audit logs',
+      'Priority support',
+    ],
+    cta: 'Start Team Plan',
+    popular: true,
   },
   {
-    id: 'enterprise',
-    name: 'Enterprise',
+    id: 'orchestrate',
+    label: 'ORCHESTRATE',
     price: 'Custom',
     period: '',
-    ctaText: 'Request a Demo',
-    isPopular: false,
-    buttonStyle: 'secondary',
-  },
-];
-
-const FEATURE_CATEGORIES = [
-  {
-    name: 'Analytics',
-    icon: <BarChartIcon size={16} className="text-[#EA580C]" />,
+    desc: 'For organizations with dedicated telecom volume & SLAs',
     features: [
-      {
-        title: 'Events / month',
-        subtitle: 'Pageviews + clicks + form submissions + custom events',
-        values: ['10K', '500K', '1M', 'Unlimited'],
-      },
-      {
-        title: 'Websites',
-        values: ['5', 'Unlimited', 'Unlimited', 'Unlimited'],
-      },
-      {
-        title: 'Data Retention',
-        values: ['12 months', '24 months', '36 months', 'Unlimited'],
-      },
-      {
-        title: 'Real-time Dashboard',
-        values: [true, true, true, true],
-      },
-      {
-        title: 'Revenue Tracking',
-        values: [true, true, true, true],
-      },
-      {
-        title: 'Cross-Domain Tracking',
-        values: [true, true, true, true],
-      },
+      'Unlimited API keys',
+      'Custom volume limits',
+      'Dedicated SMPP bind',
+      'SSO / SCIM',
+      'Dedicated infrastructure',
+      'Custom integrations',
+      '99.99% SLA & support',
     ],
-  },
-  {
-    name: 'Heatmaps',
-    icon: <FlashIcon size={16} className="text-[#EA580C]" />,
-    features: [
-      {
-        title: 'Heatmaps',
-        values: ['1', '5', 'Unlimited', 'Unlimited'],
-      },
-      {
-        title: 'Click Tracking',
-        values: [true, true, true, true],
-      },
-      {
-        title: 'Scroll Depth',
-        values: [true, true, true, true],
-      },
-      {
-        title: 'Device Segmentation',
-        values: [true, true, true, true],
-      },
-    ],
-  },
-  {
-    name: 'A/B Testing',
-    icon: <SmartPhone01Icon size={16} className="text-[#EA580C]" />,
-    features: [
-      {
-        title: 'A/B Split Tests/mo',
-        values: ['1', '5', 'Unlimited', 'Unlimited'],
-      },
-      {
-        title: 'Funnels',
-        values: ['1', '5', 'Unlimited', 'Unlimited'],
-      },
-      {
-        title: 'Visual Editor',
-        values: [true, true, true, true],
-      },
-      {
-        title: 'Statistical Significance',
-        values: [true, true, true, true],
-      },
-    ],
-  },
-  {
-    name: 'Ad Connectors',
-    icon: <Layers01Icon size={16} className="text-[#EA580C]" />,
-    features: [
-      {
-        title: 'Meta Ads Attribution',
-        values: [true, true, true, true],
-      },
-      {
-        title: 'Google Ads Attribution',
-        values: [true, true, true, true],
-      },
-      {
-        title: 'Typeform',
-        values: [true, true, true, true],
-      },
-      {
-        title: 'GoHighLevel',
-        values: [true, true, true, true],
-      },
-      {
-        title: 'Jotform',
-        values: [true, true, true, true],
-      },
-      {
-        title: 'Custom Integrations',
-        values: [false, false, false, true],
-      },
-    ],
-  },
-  {
-    name: 'AI & Automation',
-    icon: <SparklesIcon size={16} className="text-[#EA580C]" />,
-    features: [
-      {
-        title: 'AI Insights',
-        values: ['25/mo', '200/mo', '1,000/mo', 'Unlimited'],
-      },
-      {
-        title: 'AI Chat',
-        values: [true, true, true, true],
-      },
-      {
-        title: 'Agent API (Claude · Codex)',
-        values: [false, true, true, true],
-      },
-      {
-        title: 'Priority AI Processing',
-        values: [false, false, true, true],
-      },
-      {
-        title: 'Custom AI Configuration',
-        values: [false, false, false, true],
-      },
-    ],
-  },
-  {
-    name: 'Team & Support',
-    icon: <UserGroupIcon size={16} className="text-[#EA580C]" />,
-    features: [
-      {
-        title: 'Team Members',
-        values: ['1', '1', '5', 'Unlimited'],
-      },
-      {
-        title: 'Property API Access',
-        values: [true, true, true, true],
-      },
-      {
-        title: 'Priority Support',
-        values: [false, false, false, true],
-      },
-      {
-        title: 'Dedicated Account Specialist',
-        values: [false, false, false, true],
-      },
-    ],
+    cta: 'Talk to Sales',
+    popular: false,
   },
 ];
 
 const FAQS = [
   {
-    question: 'What counts as an event?',
-    answer: 'An event is counted whenever a user visits a page, triggers a notification, clicks an element, or submits a form tracked by your Rajdoot script or API.',
-    topic: 'Events',
+    q: 'Can I change plans anytime?',
+    a: 'Yes. Upgrade or downgrade your workspace whenever your traffic changes. Your new plan takes effect on your billing cycle.',
   },
   {
-    question: 'Can I upgrade or downgrade anytime?',
-    answer: 'Yes, you can change your subscription at any time from your account settings. Upgrades take effect immediately with prorated billing.',
-    topic: 'Billing',
+    q: 'Can multiple engineers use one workspace?',
+    a: 'Yes. Operate and Orchestrate plans include shared workspaces, role permissions, and team API key management.',
   },
   {
-    question: 'Is there a free trial?',
-    answer: 'Yes! All plans include a 14-day free trial with full feature access and no credit card required to get started.',
-    topic: 'Free Trial',
+    q: 'What happens when I reach my OTP limit?',
+    a: 'Rajdoot notifies you as you approach your limit. You can upgrade or enable pay-as-you-go overflow so messages never drop.',
   },
   {
-    question: 'What payment methods do you accept?',
-    answer: 'We accept all major credit and debit cards (Visa, MasterCard, Amex), UPI, Net Banking, and custom invoices for enterprise contracts.',
-    topic: 'Billing',
+    q: 'Is annual billing available?',
+    a: 'Yes. Choose annual billing to receive a discounted rate on all paid messaging plans.',
   },
   {
-    question: 'Do you offer annual billing?',
-    answer: 'Yes, switching to annual billing gives you 2 months free (up to a 20% discount on standard monthly pricing).',
-    topic: 'Upgrades',
-  },
-  {
-    question: 'What happens if I exceed my event limit?',
-    answer: "We won't suddenly cut off your tracking. We'll send an automatic alert and give you a grace period to top up or upgrade to the next tier.",
-    topic: 'Events',
+    q: 'Can I start without a credit card?',
+    a: 'Yes. You can test Rajdoot with the free Explore plan and sandbox keys before committing to a paid plan.',
   },
 ];
 
 const Plans = () => {
   const navigate = useNavigate();
+  const { user } = useAuth();
   const [selectedPlan, setSelectedPlan] = useState(null);
   const [showPayment, setShowPayment] = useState(false);
-  const [openFaq, setOpenFaq] = useState(null);
-  const [activeTopic, setActiveTopic] = useState('All');
-  const { user } = useAuth();
+
+  // Calculator state
+  const [activeTab, setActiveTab] = useState('TEAM');
+  const [apiKeys, setApiKeys] = useState(12);
+  const [monthlyOtps, setMonthlyOtps] = useState(24); // in thousands (e.g. 24K)
+  const [smsRuns, setSmsRuns] = useState(18); // in thousands
+  const [teamMembers, setTeamMembers] = useState(6);
+
+  const currentTier = CALC_TIERS[activeTab];
+  const keysCost = apiKeys * 2;
+  const otpCost = Math.round(monthlyOtps * 0.75);
+  const smsCost = Math.round(smsRuns * 0.65);
+  const totalCost = currentTier.basePrice + keysCost + otpCost + smsCost;
 
   const handlePlanSelect = (plan) => {
-    if (plan.id === 'enterprise' || plan.name === 'Enterprise') {
+    if (plan.id === 'orchestrate' || plan.price === 'Custom') {
       navigate('/contact');
       return;
     }
@@ -269,343 +176,520 @@ const Plans = () => {
     setShowPayment(true);
   };
 
-  const toggleFaq = (index) => {
-    setOpenFaq(openFaq === index ? null : index);
-  };
-
-  const filteredFaqs = activeTopic === 'All'
-    ? FAQS
-    : FAQS.filter(f => f.topic.toLowerCase() === activeTopic.toLowerCase());
-
   return (
-    <div className="min-h-screen bg-white dark:bg-neutral-950 text-neutral-900 dark:text-neutral-100 pt-32 pb-24 px-4 sm:px-6 lg:px-8 transition-colors duration-300 font-sans">
-      <div className="max-w-6xl mx-auto">
-        {/* Page Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <h1 className="text-4xl sm:text-5xl font-bold tracking-tight mb-4 text-neutral-950 dark:text-white">
-            Compare all features
-          </h1>
-          <p className="text-base sm:text-lg text-neutral-500 dark:text-neutral-400">
-            Need the details? See everything side by side.
+    <div className="min-h-screen bg-white dark:bg-[#050C20] text-slate-900 dark:text-slate-100 font-sans transition-colors">
+      {/* ───── 1. Royal Cobalt Blue Hero + Interactive Calculator ───── */}
+      <section className="bg-[#1642B8] dark:bg-[#0A2268] text-white pt-28 pb-16 px-4 sm:px-6">
+        <div className="max-w-5xl mx-auto">
+          <div className="text-center max-w-2xl mx-auto mb-10">
+            <span className="inline-block font-mono text-[11px] tracking-widest uppercase text-sky-200 mb-3">
+              [ PRICING ]
+            </span>
+            <h1 className="text-3xl sm:text-5xl font-bold tracking-tight leading-tight mb-3">
+              Pay for the messaging <br className="hidden sm:inline" />
+              capacity you need
+            </h1>
+            <p className="text-xs sm:text-sm text-sky-100/85 max-w-md mx-auto leading-relaxed">
+              Transparent SMS and OTP pricing. Scale your routes and volume as your application grows.
+            </p>
+          </div>
+
+          {/* Blueprint Frame */}
+          <div className="relative border border-white/30 p-4 sm:p-6 bg-[#1C4BC4]/40 dark:bg-[#0D2A7E]/50">
+            {/* Corner Blueprint Handles */}
+            <span className="absolute -top-1 -left-1 w-2 h-2 bg-white" />
+            <span className="absolute -top-1 -right-1 w-2 h-2 bg-white" />
+            <span className="absolute -bottom-1 -left-1 w-2 h-2 bg-white" />
+            <span className="absolute -bottom-1 -right-1 w-2 h-2 bg-white" />
+
+            {/* Tier Tabs */}
+            <div className="flex flex-wrap justify-center gap-1 mb-5">
+              {Object.keys(CALC_TIERS).map((tab) => (
+                <button
+                  key={tab}
+                  onClick={() => setActiveTab(tab)}
+                  className={`px-4 py-1.5 text-[11px] font-mono tracking-wider uppercase border transition-colors cursor-pointer ${
+                    activeTab === tab
+                      ? 'bg-white/20 border-white/60 text-white font-semibold'
+                      : 'bg-white/5 border-white/15 text-sky-100/75 hover:bg-white/10'
+                  }`}
+                >
+                  {tab}
+                </button>
+              ))}
+            </div>
+
+            {/* 3-Column Calculator Body */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 border border-white/20 bg-white/10 backdrop-blur-xs divide-y lg:divide-y-0 lg:divide-x divide-white/20">
+              {/* Left: Base Plan */}
+              <div className="lg:col-span-4 p-5 sm:p-6 flex flex-col justify-between">
+                <div>
+                  <div className="text-[10px] font-mono uppercase tracking-widest text-sky-200 mb-4">
+                    YOUR BASE PLAN
+                  </div>
+                  <div className="w-10 h-10 border border-white/30 bg-white/10 flex items-center justify-center mb-4">
+                    <Layers01Icon size={18} className="text-white" />
+                  </div>
+                  <div className="flex items-baseline gap-1.5 mb-2">
+                    <span className="text-3xl font-bold">${currentTier.basePrice}</span>
+                    <span className="text-[11px] text-sky-200">per month</span>
+                  </div>
+                  <p className="text-xs text-sky-100/85 leading-relaxed mb-5">
+                    {currentTier.desc}
+                  </p>
+                </div>
+
+                <div className="space-y-2">
+                  <div className="text-[11px] text-sky-200 font-medium">What&apos;s included:</div>
+                  <ul className="space-y-1.5 text-xs text-white/90">
+                    {currentTier.includes.map((inc) => (
+                      <li key={inc} className="flex items-center gap-2">
+                        <Tick01Icon size={13} className="text-sky-200 shrink-0" />
+                        <span>{inc}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+
+              {/* Center: Configure Sliders */}
+              <div className="lg:col-span-4 p-5 sm:p-6 space-y-5">
+                <div className="text-[10px] font-mono uppercase tracking-widest text-sky-200">
+                  CONFIGURE YOUR VOLUME
+                </div>
+
+                {[
+                  { label: 'ACTIVE API KEYS', value: apiKeys, display: `${apiKeys}`, min: 1, max: 50, onChange: setApiKeys },
+                  { label: 'MONTHLY OTPS', value: monthlyOtps, display: `${monthlyOtps}K`, min: 1, max: 100, onChange: setMonthlyOtps },
+                  { label: 'SMS TRAFFIC', value: smsRuns, display: `${smsRuns}K`, min: 1, max: 100, onChange: setSmsRuns },
+                  { label: 'TEAM MEMBERS', value: teamMembers, display: `${teamMembers}`, min: 1, max: 30, onChange: setTeamMembers },
+                ].map((slider) => {
+                  const pct = ((slider.value - slider.min) / (slider.max - slider.min)) * 100;
+                  return (
+                    <div key={slider.label} className="space-y-2">
+                      <div className="flex items-center justify-between text-[10px] font-mono tracking-wider">
+                        <span className="text-sky-100">{slider.label}</span>
+                        <span className="px-1.5 py-0.5 bg-white/15 border border-white/25 text-white">
+                          {slider.display}
+                        </span>
+                      </div>
+                      <div className="relative h-4 bg-white/15 border border-white/25">
+                        <div
+                          style={{ width: `${pct}%` }}
+                          className="h-full bg-white/90 transition-all"
+                        />
+                        <input
+                          type="range"
+                          min={slider.min}
+                          max={slider.max}
+                          value={slider.value}
+                          onChange={(e) => slider.onChange(Number(e.target.value))}
+                          className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+                        />
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {/* Right: Estimated Cost */}
+              <div className="lg:col-span-4 p-5 sm:p-6 flex flex-col justify-between">
+                <div>
+                  <div className="text-[10px] font-mono uppercase tracking-widest text-sky-200 mb-4">
+                    ESTIMATED COST
+                  </div>
+
+                  <div className="space-y-1.5 text-xs pb-4 border-b border-white/15 mb-4">
+                    <div className="flex justify-between">
+                      <span className="font-mono font-semibold">{apiKeys}</span>
+                      <span className="text-sky-100">API keys</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="font-mono font-semibold">{monthlyOtps},000</span>
+                      <span className="text-sky-100">monthly OTPs</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="font-mono font-semibold">{smsRuns},000</span>
+                      <span className="text-sky-100">SMS messages</span>
+                    </div>
+                  </div>
+
+                  <div className="space-y-1.5 text-xs text-sky-100 mb-5">
+                    <div className="flex justify-between">
+                      <span>Base plan</span>
+                      <span className="font-mono text-white">${currentTier.basePrice}</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span>API keys</span>
+                      <span className="font-mono text-white">${keysCost}</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span>OTP usage</span>
+                      <span className="font-mono text-white">${otpCost}</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span>SMS usage</span>
+                      <span className="font-mono text-white">${smsCost}</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div>
+                  <div className="flex items-baseline justify-between pt-3 border-t border-white/15 mb-4">
+                    <span className="text-xs text-sky-100">Estimated total</span>
+                    <span className="text-2xl font-bold">${totalCost}/mo</span>
+                  </div>
+
+                  <button
+                    onClick={() => handlePlanSelect({ id: currentTier.id, name: currentTier.name, price: `$${totalCost}` })}
+                    className="w-full py-2.5 px-4 bg-white hover:bg-sky-50 text-slate-950 text-xs font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                  >
+                    <ArrowRight01Icon size={14} />
+                    <span>Start Building</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* 4 Guarantees Strip */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-6 text-[11px] text-sky-100/90 max-w-4xl mx-auto">
+            <div className="flex items-center justify-center gap-1.5">
+              <CreditCardIcon size={14} />
+              <span>No credit card required</span>
+            </div>
+            <div className="flex items-center justify-center gap-1.5">
+              <RefreshIcon size={14} />
+              <span>Change anytime</span>
+            </div>
+            <div className="flex items-center justify-center gap-1.5">
+              <FlashIcon size={14} />
+              <span>Pay only for what you use</span>
+            </div>
+            <div className="flex items-center justify-center gap-1.5">
+              <CancelCircleIcon size={14} />
+              <span>Cancel anytime</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Stepped Blue Band */}
+      <div className="h-2 bg-[#4A72D6]" />
+      <div className="h-2 bg-[#9CB6EC]" />
+
+      {/* ───── 2. Growth Curve Split ("Your cost should scale with your work") ───── */}
+      <section className="max-w-5xl mx-auto px-4 sm:px-6 py-20">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 items-center">
+          <div className="md:col-span-5">
+            <span className="inline-block font-mono text-[11px] tracking-widest uppercase text-slate-500 dark:text-sky-400 border border-slate-300 dark:border-blue-800 px-2 py-0.5 mb-4">
+              [ BUILT FOR GROWTH ]
+            </span>
+            <h2 className="text-3xl font-bold text-slate-950 dark:text-white tracking-tight leading-tight mb-3">
+              Your cost should scale with your work
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
+              Start with sandbox testing and expand as your message volume grows. Rajdoot keeps pricing transparent as you add routes and team members.
+            </p>
+            <button
+              onClick={() => navigate('/docs')}
+              className="inline-flex items-center gap-2 px-4 py-2 border border-slate-300 dark:border-blue-800 text-xs font-semibold text-slate-800 dark:text-white hover:bg-slate-50 dark:hover:bg-[#0B1736] transition-colors cursor-pointer"
+            >
+              <ArrowRight01Icon size={13} />
+              <span>How pricing works</span>
+            </button>
+          </div>
+
+          <div className="md:col-span-7">
+            <div className="border border-slate-200 dark:border-blue-900/50 bg-[#F8FAFC] dark:bg-[#081330] p-6 relative">
+              <svg viewBox="0 0 420 200" className="w-full h-48">
+                {/* Subtle Grid */}
+                <defs>
+                  <pattern id="dotGrid" width="16" height="16" patternUnits="userSpaceOnUse">
+                    <circle cx="2" cy="2" r="1" fill="#CBD5E1" opacity="0.5" />
+                  </pattern>
+                </defs>
+                <rect width="420" height="200" fill="url(#dotGrid)" />
+
+                {/* Diagonal Growth Line */}
+                <line x1="40" y1="165" x2="390" y2="25" stroke="#1642B8" strokeWidth="2" />
+
+                {/* 4 Milestone Points */}
+                {[
+                  { x: 55, y: 158, label: 'EXPLORE', sub: 'Start with sandbox' },
+                  { x: 145, y: 123, label: 'BUILD', sub: 'Production OTPs' },
+                  { x: 240, y: 85, label: 'OPERATE', sub: 'Scale across teams' },
+                  { x: 335, y: 47, label: 'SCALE', sub: 'Dedicated routes' },
+                ].map((pt) => (
+                  <g key={pt.label}>
+                    <circle cx={pt.x} cy={pt.y} r="4" fill="#1642B8" />
+                    <text x={pt.x + 8} y={pt.y + 12} fontSize="8" fontWeight="700" fill="#1642B8" fontFamily="monospace">
+                      {pt.label}
+                    </text>
+                    <text x={pt.x + 8} y={pt.y + 22} fontSize="7" fill="#64748B">
+                      {pt.sub}
+                    </text>
+                  </g>
+                ))}
+              </svg>
+              <div className="flex justify-between text-[10px] font-mono text-slate-400 uppercase mt-2">
+                <span>Workload</span>
+                <span>Usage →</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ───── 3. 4-Column Tier Cards ("A plan for every stage") ───── */}
+      <section className="max-w-5xl mx-auto px-4 sm:px-6 pb-20">
+        <div className="text-center max-w-xl mx-auto mb-12">
+          <span className="inline-block font-mono text-[11px] tracking-widest uppercase text-slate-500 dark:text-sky-400 mb-3">
+            [ PLANS ]
+          </span>
+          <h2 className="text-3xl sm:text-4xl font-bold text-slate-950 dark:text-white tracking-tight mb-2">
+            A plan for every stage <br className="hidden sm:inline" />
+            of your messaging journey
+          </h2>
+          <p className="text-xs text-slate-500 dark:text-slate-400">
+            Start where you are. Upgrade when your traffic demands it.
           </p>
         </div>
 
-        {/* Comparison Table Container */}
-        <div className="border border-neutral-200 dark:border-neutral-800 rounded-3xl overflow-hidden bg-white dark:bg-neutral-900 shadow-sm mb-24">
-          <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse min-w-[760px]">
-              {/* Table Header: Plans */}
-              <thead>
-                <tr className="border-b border-neutral-200 dark:border-neutral-800">
-                  <th className="py-8 px-6 sm:px-8 w-[28%] text-xs font-semibold text-neutral-400 uppercase tracking-wider align-bottom">
-                    Features
-                  </th>
-                  {PLANS_DATA.map((plan) => (
-                    <th
-                      key={plan.id}
-                      className={`py-8 px-4 text-center align-top w-[18%] ${
-                        plan.isPopular
-                          ? 'bg-[#FFF5EF] dark:bg-[#EA580C]/5 border-x border-neutral-200 dark:border-neutral-800'
-                          : ''
-                      }`}
-                    >
-                      <div className="flex flex-col items-center justify-start min-h-[140px]">
-                        {plan.badge ? (
-                          <span className="inline-block bg-[#EA580C] text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider mb-2">
-                            {plan.badge}
-                          </span>
-                        ) : (
-                          <div className="h-5 mb-2" />
-                        )}
-
-                        <span className="text-sm font-semibold text-neutral-900 dark:text-white mb-1">
-                          {plan.name}
-                        </span>
-
-                        <div className="flex items-baseline justify-center gap-0.5 mb-4">
-                          <span className={`text-2xl sm:text-3xl font-extrabold tracking-tight ${
-                            plan.isPopular ? 'text-[#EA580C]' : 'text-neutral-950 dark:text-white'
-                          }`}>
-                            {plan.price}
-                          </span>
-                          {plan.period && (
-                            <span className="text-xs text-neutral-500 dark:text-neutral-400">
-                              {plan.period}
-                            </span>
-                          )}
-                        </div>
-
-                        <button
-                          onClick={() => handlePlanSelect(plan)}
-                          className={`w-full max-w-[120px] py-1.5 px-3 rounded-lg text-xs font-semibold transition-all ${
-                            plan.buttonStyle === 'primary'
-                              ? 'bg-[#EA580C] hover:bg-[#D4703E] text-white shadow-sm'
-                              : 'bg-neutral-100 hover:bg-neutral-200 dark:bg-neutral-800 dark:hover:bg-neutral-700 text-neutral-800 dark:text-neutral-200'
-                          }`}
-                        >
-                          {plan.ctaText}
-                        </button>
-                      </div>
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-
-              {/* Feature Categories Rows */}
-              <tbody>
-                {FEATURE_CATEGORIES.map((category, catIdx) => (
-                  <React.Fragment key={catIdx}>
-                    {/* Category Title Row */}
-                    <tr className="border-t border-neutral-200 dark:border-neutral-800 bg-neutral-50/60 dark:bg-neutral-900/60">
-                      <td colSpan={5} className="py-3 px-6 sm:px-8">
-                        <div className="flex items-center gap-2">
-                          {category.icon}
-                          <span className="text-xs font-bold text-neutral-900 dark:text-white uppercase tracking-wider">
-                            {category.name}
-                          </span>
-                        </div>
-                      </td>
-                    </tr>
-
-                    {/* Features in this category */}
-                    {category.features.map((feature, featIdx) => (
-                      <tr
-                        key={featIdx}
-                        className="border-b border-neutral-100 dark:border-neutral-850 hover:bg-neutral-50/40 dark:hover:bg-neutral-800/30 transition-colors"
-                      >
-                        <td className="py-4 px-6 sm:px-8">
-                          <div className="text-[13px] font-medium text-neutral-900 dark:text-neutral-200">
-                            {feature.title}
-                          </div>
-                          {feature.subtitle && (
-                            <div className="text-[11px] text-neutral-400 mt-0.5 max-w-xs">
-                              {feature.subtitle}
-                            </div>
-                          )}
-                        </td>
-
-                        {feature.values.map((val, valIdx) => {
-                          const isPopularCol = PLANS_DATA[valIdx]?.isPopular;
-                          return (
-                            <td
-                              key={valIdx}
-                              className={`py-4 px-4 text-center text-[13px] align-middle ${
-                                isPopularCol
-                                  ? 'bg-[#FFF5EF] dark:bg-[#EA580C]/5 border-x border-neutral-200 dark:border-neutral-800'
-                                  : ''
-                              }`}
-                            >
-                              {typeof val === 'boolean' ? (
-                                val ? (
-                                  <div className="flex justify-center">
-                                    <Tick01Icon size={16} className="text-[#EA580C] stroke-[2.5]" />
-                                  </div>
-                                ) : (
-                                  <span className="text-neutral-300 dark:text-neutral-600 font-mono">—</span>
-                                )
-                              ) : (
-                                <span className="font-medium text-neutral-700 dark:text-neutral-300">
-                                  {val}
-                                </span>
-                              )}
-                            </td>
-                          );
-                        })}
-                      </tr>
-                    ))}
-                  </React.Fragment>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        {/* FAQ Section (2 Columns) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 mb-20 pt-8 border-t border-neutral-200 dark:border-neutral-800">
-          {/* Left Column */}
-          <div className="lg:col-span-5 space-y-6">
-            <div>
-              <span className="font-mono text-xs font-semibold text-neutral-400 uppercase tracking-widest block mb-2">
-                [ FAQ ]
-              </span>
-              <h2 className="text-3xl sm:text-4xl font-bold text-neutral-950 dark:text-white tracking-tight mb-3">
-                Pricing Questions
-              </h2>
-              <p className="text-sm text-neutral-500 dark:text-neutral-400 leading-relaxed">
-                Plans, billing, and events. Can't find what you're looking for?
-              </p>
-            </div>
-
-            <div className="flex items-center gap-4 flex-wrap">
-              <button
-                onClick={() => navigate('/contact')}
-                className="px-5 py-2.5 bg-[#EA580C] hover:bg-[#D4703E] text-white text-xs font-semibold rounded-lg transition-colors shadow-sm"
-              >
-                Contact Us
-              </button>
-              <button
-                onClick={() => setActiveTopic('All')}
-                className="text-xs font-medium text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white transition-colors"
-              >
-                Browse all 70+ questions →
-              </button>
-            </div>
-
-            {/* Popular topics */}
-            <div className="pt-2">
-              <div className="text-xs font-semibold text-neutral-400 uppercase tracking-wider mb-2.5">
-                Popular topics
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {['Events', 'Billing', 'Free Trial', 'Enterprise', 'Upgrades'].map((topic) => (
-                  <button
-                    key={topic}
-                    onClick={() => setActiveTopic(activeTopic === topic ? 'All' : topic)}
-                    className={`px-3 py-1 rounded-full text-xs font-medium border transition-colors ${
-                      activeTopic === topic
-                        ? 'border-[#EA580C] bg-[#FFF0E8] dark:bg-[#EA580C]/15 text-[#EA580C]'
-                        : 'border-neutral-200 dark:border-neutral-700 hover:border-neutral-400 text-neutral-600 dark:text-neutral-400'
-                    }`}
-                  >
-                    {topic}
-                  </button>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {/* Right Column: Questions Accordion */}
-          <div className="lg:col-span-7 divide-y divide-neutral-200 dark:divide-neutral-800">
-            {filteredFaqs.map((faq, index) => {
-              const isOpen = openFaq === index;
-              return (
-                <div key={index} className="py-4">
-                  <button
-                    onClick={() => toggleFaq(index)}
-                    className="w-full flex items-center justify-between text-left gap-4 group"
-                  >
-                    <span className="text-[15px] font-medium text-neutral-900 dark:text-neutral-100 group-hover:text-[#EA580C] transition-colors">
-                      {faq.question}
-                    </span>
-                    <div className="w-6 h-6 flex items-center justify-center text-neutral-400 group-hover:text-neutral-900 dark:group-hover:text-white transition-colors flex-shrink-0">
-                      {isOpen ? <MinusSignIcon size={16} /> : <PlusSignIcon size={16} />}
-                    </div>
-                  </button>
-                  <AnimatePresence>
-                    {isOpen && (
-                      <motion.div
-                        initial={{ opacity: 0, height: 0 }}
-                        animate={{ opacity: 1, height: 'auto' }}
-                        exit={{ opacity: 0, height: 0 }}
-                        transition={{ duration: 0.2 }}
-                        className="pt-3 pb-1 text-sm text-neutral-500 dark:text-neutral-400 leading-relaxed"
-                      >
-                        {faq.answer}
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Split CTA Card / Banner */}
-        <div className="rounded-3xl overflow-hidden border border-neutral-200 dark:border-neutral-800 grid grid-cols-1 lg:grid-cols-12 shadow-sm mb-12">
-          {/* Left Orange Half */}
-          <div className="lg:col-span-6 bg-[#EA580C] text-white p-8 sm:p-10 flex flex-col justify-between">
-            <div>
-              <span className="inline-block text-[11px] font-bold uppercase tracking-widest text-white/80 mb-3">
-                AGENT-NATIVE CRO
-              </span>
-              <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight mb-4 text-white leading-tight">
-                Pick a plan. Plug in your agent.
-              </h3>
-              <p className="text-sm sm:text-base text-white/90 leading-relaxed mb-8">
-                Plug Claude or Codex into your funnel. Analytics, A/B testing, and revenue attribution behind one API. The first variant ships in 60 seconds. No developer ticket.
-              </p>
-            </div>
-
-            <div className="flex items-center gap-3 flex-wrap">
-              <button
-                onClick={() => navigate('/register')}
-                className="px-5 py-2.5 rounded-lg bg-white text-[#EA580C] hover:bg-neutral-100 font-semibold text-xs transition-colors shadow-sm"
-              >
-                Start free trial &gt;
-              </button>
-              <button
-                onClick={() => navigate('/contact')}
-                className="px-5 py-2.5 rounded-lg bg-white/10 hover:bg-white/20 text-white font-semibold text-xs transition-colors border border-white/20"
-              >
-                Book a demo
-              </button>
-            </div>
-          </div>
-
-          {/* Right Preview Card */}
-          <div className="lg:col-span-6 bg-white dark:bg-neutral-900 p-8 sm:p-10 flex flex-col justify-between">
-            <div>
-              <div className="flex items-center justify-between mb-4">
-                <span className="text-xs font-semibold text-neutral-400 uppercase tracking-wider">
-                  Pricing Page CTA
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
+          {TIER_CARDS.map((card) => (
+            <div
+              key={card.id}
+              className={`relative border p-5 flex flex-col justify-between transition-colors ${
+                card.popular
+                  ? 'bg-[#1642B8] text-white border-[#1642B8] shadow-lg shadow-blue-900/15'
+                  : 'bg-white dark:bg-[#081330] text-slate-900 dark:text-white border-slate-200 dark:border-blue-900/50'
+              }`}
+            >
+              {card.popular && (
+                <span className="absolute -top-5 right-0 bg-[#D7E3FC] text-[#1642B8] text-[9px] font-mono font-bold px-2 py-0.5 uppercase tracking-wider">
+                  • MOST POPULAR
                 </span>
-                <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full">
-                  Improvement +58.4%
-                </span>
-              </div>
-              <h4 className="text-lg font-bold text-neutral-900 dark:text-white mb-6">
-                Variant B wins
-              </h4>
-
-              <div className="grid grid-cols-2 gap-4 mb-6">
-                <div className="border border-neutral-200 dark:border-neutral-800 rounded-xl p-3.5 bg-neutral-50 dark:bg-neutral-800/40">
-                  <div className="text-[11px] text-neutral-400 mb-1">Control</div>
-                  <div className="text-xl font-bold text-neutral-900 dark:text-white">3.2%</div>
-                  <div className="text-[11px] text-neutral-400">1,547 conversions</div>
-                </div>
-                <div className="border border-[#EA580C]/30 rounded-xl p-3.5 bg-[#FFF5EF] dark:bg-[#EA580C]/5">
-                  <div className="text-[11px] text-[#EA580C] font-semibold mb-1">Variant B ↑</div>
-                  <div className="text-xl font-bold text-neutral-900 dark:text-white">5.1%</div>
-                  <div className="text-[11px] text-neutral-400">2,459 conversions</div>
-                </div>
-              </div>
+              )}
 
               <div>
-                <div className="flex justify-between text-xs font-semibold text-neutral-500 mb-1.5">
-                  <span>Statistical Confidence</span>
-                  <span className="text-red-500 font-bold">95%</span>
+                <div
+                  className={`w-7 h-7 flex items-center justify-center mb-4 ${
+                    card.popular ? 'bg-[#EAE68A] text-slate-950' : 'bg-[#1642B8] text-white'
+                  }`}
+                >
+                  <Key01Icon size={14} />
                 </div>
-                <div className="w-full h-1.5 bg-neutral-100 dark:bg-neutral-800 rounded-full overflow-hidden mb-3">
-                  <div className="h-full bg-red-500 rounded-full w-[95%]" />
+
+                <div className={`text-[10px] font-mono uppercase tracking-wider mb-1 ${card.popular ? 'text-sky-200' : 'text-slate-500 dark:text-slate-400'}`}>
+                  {card.label}
                 </div>
-                <div className="flex justify-between text-[11px] text-neutral-400">
-                  <span>Sample size: 4,821 / 5,000</span>
-                  <span>Running 14 days · Mar 10, 2026</span>
+
+                <div className="flex items-baseline gap-1 mb-2">
+                  <span className="text-3xl font-bold">{card.price}</span>
+                  {card.period && (
+                    <span className={`text-[11px] ${card.popular ? 'text-sky-200' : 'text-slate-500 dark:text-slate-400'}`}>
+                      {card.period}
+                    </span>
+                  )}
                 </div>
+
+                <p className={`text-[11px] leading-relaxed mb-5 pb-4 border-b ${
+                  card.popular ? 'text-sky-100 border-white/15' : 'text-slate-500 dark:text-slate-400 border-slate-100 dark:border-blue-900/40'
+                }`}>
+                  {card.desc}
+                </p>
+
+                <div className={`text-[10px] font-medium mb-2.5 ${card.popular ? 'text-sky-200' : 'text-slate-500 dark:text-slate-400'}`}>
+                  What&apos;s included:
+                </div>
+
+                <ul className="space-y-2 mb-6">
+                  {card.features.map((feat) => (
+                    <li key={feat} className="flex items-start gap-2 text-[11px]">
+                      <Tick01Icon
+                        size={13}
+                        className={`shrink-0 mt-0.5 ${card.popular ? 'text-sky-200' : 'text-[#1642B8] dark:text-sky-400'}`}
+                      />
+                      <span className={card.popular ? 'text-white/95' : 'text-slate-700 dark:text-slate-300'}>
+                        {feat}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <button
+                onClick={() => handlePlanSelect({ id: card.id, name: card.label, price: card.price })}
+                className={`w-full py-2 px-3 text-xs font-semibold flex items-center justify-center gap-1.5 border transition-colors cursor-pointer ${
+                  card.popular
+                    ? 'bg-white text-slate-950 border-white hover:bg-sky-50'
+                    : 'bg-white dark:bg-transparent text-slate-900 dark:text-white border-slate-300 dark:border-blue-800 hover:bg-slate-50 dark:hover:bg-blue-950/40'
+                }`}
+              >
+                <ArrowRight01Icon size={12} />
+                <span>{card.cta}</span>
+              </button>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ───── 4. Usage Transparency Bento ("Know what you're paying for") ───── */}
+      <section className="max-w-5xl mx-auto px-4 sm:px-6 pb-20">
+        <div className="text-center max-w-xl mx-auto mb-12">
+          <span className="inline-block font-mono text-[11px] tracking-widest uppercase text-slate-500 dark:text-sky-400 mb-3">
+            [ TRANSPARENCY ]
+          </span>
+          <h2 className="text-3xl sm:text-4xl font-bold text-slate-950 dark:text-white tracking-tight mb-2">
+            Know what you&apos;re paying for
+          </h2>
+          <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+            Every OTP, SMS, and webhook delivery is tracked in real time so you always know your usage and spend.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch mb-12">
+          {/* Left Column */}
+          <div className="flex flex-col gap-4">
+            <div className="flex-1 border border-slate-200 dark:border-blue-900/50 bg-white dark:bg-[#081330] p-5 flex flex-col justify-between">
+              <BarChartIcon size={18} className="text-slate-500 dark:text-sky-400 mb-6" />
+              <div>
+                <h3 className="text-sm font-semibold text-[#1642B8] dark:text-sky-400 mb-1">OTP execution</h3>
+                <p className="text-xs text-slate-600 dark:text-slate-400">
+                  Verification codes generated and routed across carriers.
+                </p>
+              </div>
+            </div>
+            <div className="flex-1 border border-slate-200 dark:border-blue-900/50 bg-white dark:bg-[#081330] p-5 flex flex-col justify-between">
+              <Shield01Icon size={18} className="text-slate-500 dark:text-sky-400 mb-6" />
+              <div>
+                <h3 className="text-sm font-semibold text-[#1642B8] dark:text-sky-400 mb-1">DLT &amp; sender headers</h3>
+                <p className="text-xs text-slate-600 dark:text-slate-400">
+                  Pre-validated templates and entity IDs included free.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Center Cobalt Blue Card */}
+          <div className="bg-[#1642B8] text-white p-6 flex flex-col justify-between">
+            <div>
+              <div className="text-[10px] font-mono uppercase tracking-widest text-sky-200 mb-5">
+                USAGE THIS MONTH
+              </div>
+
+              <div className="space-y-4">
+                {[
+                  { label: 'OTP REQUESTS', val: '38,920', pct: '68%' },
+                  { label: 'SMS TRAFFIC', val: '68%', pct: '54%' },
+                  { label: 'WEBHOOK DELIVERY', val: '99.9%', pct: '92%' },
+                  { label: 'PROJECTED USAGE', val: '74%', pct: '74%' },
+                ].map((bar) => (
+                  <div key={bar.label}>
+                    <div className="flex justify-between text-[10px] font-mono mb-1.5">
+                      <span className="text-sky-100">{bar.label}</span>
+                      <span>{bar.val}</span>
+                    </div>
+                    <div className="h-2 bg-white/15 overflow-hidden">
+                      <div style={{ width: bar.pct }} className="h-full bg-[#EAE68A]" />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <button
+              onClick={() => navigate(user ? '/dashboard' : '/register')}
+              className="mt-6 w-full py-2 px-3 bg-white/15 hover:bg-white/25 border border-white/25 text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+            >
+              <ArrowRight01Icon size={13} />
+              <span>View detailed breakdown</span>
+            </button>
+          </div>
+
+          {/* Right Column */}
+          <div className="flex flex-col gap-4">
+            <div className="flex-1 border border-slate-200 dark:border-blue-900/50 bg-white dark:bg-[#081330] p-5 flex flex-col justify-between">
+              <Clock01Icon size={18} className="text-slate-500 dark:text-sky-400 mb-6" />
+              <div>
+                <h3 className="text-sm font-semibold text-[#1642B8] dark:text-sky-400 mb-1">Webhook runs</h3>
+                <p className="text-xs text-slate-600 dark:text-slate-400">
+                  Real-time delivery receipts pushed to your endpoints.
+                </p>
+              </div>
+            </div>
+            <div className="flex-1 border border-slate-200 dark:border-blue-900/50 bg-white dark:bg-[#081330] p-5 flex flex-col justify-between">
+              <ComputerTerminal01Icon size={18} className="text-slate-500 dark:text-sky-400 mb-6" />
+              <div>
+                <h3 className="text-sm font-semibold text-[#1642B8] dark:text-sky-400 mb-1">Connected SDKs</h3>
+                <p className="text-xs text-slate-600 dark:text-slate-400">
+                  Node.js, Python, Go, and REST integrations without surcharges.
+                </p>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Bottom Guarantee Sub-Strip */}
-        <div className="border border-neutral-200 dark:border-neutral-800 rounded-2xl p-5 sm:p-6 bg-neutral-50/70 dark:bg-neutral-900/50 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div>
-            <span className="text-sm font-semibold text-neutral-900 dark:text-white mr-2">
-              Still deciding?
-            </span>
-            <span className="text-xs text-neutral-500 dark:text-neutral-400">
-              14-day free trial · Cancel anytime · Cookie-free by default.
-            </span>
+        {/* Runtime Logo Strip */}
+        <div className="text-center pt-4">
+          <div className="text-[11px] text-slate-400 mb-4">Works across your stack</div>
+          <div className="flex flex-wrap items-center justify-center gap-8 text-sm font-semibold text-slate-500 dark:text-slate-400">
+            <span>Node.js</span>
+            <span>Python</span>
+            <span>Go</span>
+            <span>cURL</span>
+            <span>Next.js</span>
+            <span>SMPP</span>
           </div>
-          <button
-            onClick={() => navigate('/register')}
-            className="w-full sm:w-auto px-5 py-2 rounded-xl bg-[#EA580C] hover:bg-[#D4703E] text-white text-xs font-semibold transition-colors flex items-center justify-center gap-1.5 shadow-sm"
-          >
-            <span>Start free trial</span>
-            <ArrowRight01Icon size={14} />
-          </button>
         </div>
-      </div>
+      </section>
+
+      {/* ───── 5. 2-Column FAQ Grid ("Pricing questions, answered") ───── */}
+      <section className="max-w-5xl mx-auto px-4 sm:px-6 pb-24">
+        <div className="text-center mb-12">
+          <span className="inline-block font-mono text-[11px] tracking-widest uppercase text-slate-500 dark:text-sky-400 mb-3">
+            [ FAQS ]
+          </span>
+          <h2 className="text-3xl sm:text-4xl font-bold text-slate-950 dark:text-white tracking-tight">
+            Pricing questions, answered
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {FAQS.map((faq) => (
+            <div
+              key={faq.q}
+              className="border border-slate-200 dark:border-blue-900/50 bg-white dark:bg-[#081330] p-6"
+            >
+              <h3 className="text-sm font-semibold text-[#1642B8] dark:text-sky-400 mb-2">
+                {faq.q}
+              </h3>
+              <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                {faq.a}
+              </p>
+            </div>
+          ))}
+
+          {/* Dotted Accent Cell matching reference */}
+          <div className="hidden md:flex border border-slate-200 dark:border-blue-900/50 bg-[#F8FAFC] dark:bg-[#081330] p-6 items-center justify-between">
+            <div>
+              <h3 className="text-sm font-semibold text-slate-900 dark:text-white mb-1">
+                Need custom volume pricing?
+              </h3>
+              <p className="text-xs text-slate-500 dark:text-slate-400">
+                Talk to our team for enterprise SLAs.
+              </p>
+            </div>
+            <button
+              onClick={() => navigate('/contact')}
+              className="px-4 py-2 bg-[#1642B8] text-white text-xs font-semibold hover:bg-[#14399E] transition-colors cursor-pointer"
+            >
+              Contact Us
+            </button>
+          </div>
+        </div>
+      </section>
 
       {/* Payment Modal */}
       {showPayment && selectedPlan && (

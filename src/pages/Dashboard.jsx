@@ -116,64 +116,64 @@ const Dashboard = () => {
           exit={{ opacity: 0, y: 20 }}
           className={`absolute z-[100] ${
             isMobile ? 'bottom-16 right-4' : 'left-72 bottom-4'
-          } w-72 bg-neutral-300 text-neutral-900 dark:bg-neutral-800 backdrop-blur-sm rounded-xl shadow-xl border border-neutral-100 dark:border-neutral-700 overflow-hidden`}
+          } w-72 bg-white text-slate-900 dark:bg-[#0a1122] backdrop-blur-md rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden`}
         >
-          <div className="p-6 border-b border-neutral-700 overflow-hidden">
+          <div className="p-6 border-b border-slate-200 dark:border-slate-800 overflow-hidden">
             <div className="flex justify-between items-start">
               <div className="flex items-center">
-                <div className="w-10 h-10 rounded-xl bg-neutral-800 flex items-center justify-center overflow-hidden border border-neutral-100 dark:border-neutral-700">
+                <div className="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800/80 flex items-center justify-center overflow-hidden border border-slate-200 dark:border-slate-700">
                   {user?.image ? (
                     <img src={user.image} alt="Profile" className="w-full h-full object-cover" />
                   ) : (
-                    <UserIcon className="w-5 h-5 text-gray-400" />
+                    <UserIcon className="w-5 h-5 text-sky-500 dark:text-sky-400" />
                   )}
                 </div>
                 <div className="ml-4">
-                  <h3 className="text-md font-semibold text-neutral-900 dark:text-neutral-100 capitalize">{user?.name}</h3>
-                  <p className="text-sm text-neutral-600 dark:text-neutral-400">{user?.email}</p>
+                  <h3 className="text-md font-semibold text-slate-900 dark:text-slate-100 capitalize">{user?.name}</h3>
+                  <p className="text-sm text-slate-500 dark:text-slate-400">{user?.email}</p>
                 </div>
               </div>
               <button
                 onClick={() => setShowProfileCard(false)}
-                className="p-1 rounded-lg hover:bg-neutral-100 dark:hover:bg-neutral-700 transition-colors"
+                className="p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
               >
-                <Cancel01Icon className="w-4 h-4 text-red-400" />
+                <Cancel01Icon className="w-4 h-4 text-slate-400 hover:text-red-400" />
               </button>
             </div>
           </div>
   
-          <div className="p-4 border-b border-neutral-700">
+          <div className="p-4 border-b border-slate-200 dark:border-slate-800">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-neutral-900 dark:text-neutral-100">Current Plan</p>
-                <p className="text-sm font-medium text-neutral-600 dark:text-neutral-400">{user.plan.plans[0].planId.name || 'Free'} Plan</p>
+                <p className="text-xs text-slate-500 dark:text-slate-400 uppercase tracking-wider font-semibold">Current Plan</p>
+                <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">{user?.plan?.plans?.[0]?.planId?.name || 'Free'} Plan</p>
               </div>
-              <span className="px-2.5 py-1 text-xs font-medium bg-orange-500/20 text-orange-400 rounded-full border border-orange-500/30">
+              <span className="px-2.5 py-0.5 text-xs font-semibold bg-sky-500/10 text-sky-600 dark:text-sky-400 rounded-full border border-sky-500/20">
                 Active
               </span>
             </div>
           </div>
   
-          <div className="p-2">
+          <div className="p-2 space-y-1">
             <button 
               onClick={() => [setActiveTab('account'), setShowProfileCard(false)]} 
-              className="w-full flex items-center p-3 rounded-lg dark:hover:bg-neutral-700 transition-colors dark:text-neutral-100"
+              className="w-full flex items-center p-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-colors text-slate-700 dark:text-slate-200 text-sm font-medium"
             >
-              <UserIcon className="w-5 h-5 mr-3 text-orange-400" />
+              <UserIcon className="w-4 h-4 mr-3 text-sky-500 dark:text-sky-400" />
               <span>Account Settings</span>
             </button>
             <button
               onClick={() => [setActiveTab('plan-details'), setShowProfileCard(false)]}
-              className="w-full flex items-center p-3 rounded-lg dark:hover:bg-neutral-700 transition-colors text-neutral-300"
+              className="w-full flex items-center p-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-colors text-slate-700 dark:text-slate-200 text-sm font-medium"
             >
-              <CreditCardIcon className="w-5 h-5 mr-3 text-amber-400" />
+              <CreditCardIcon className="w-4 h-4 mr-3 text-sky-500 dark:text-sky-400" />
               <span>Billing & Plans</span>
             </button>
             <button
               onClick={logout}
-              className="w-full flex items-center p-3 rounded-lg hover:bg-neutral-700 transition-colors text-red-400"
+              className="w-full flex items-center p-2.5 rounded-xl hover:bg-red-500/10 transition-colors text-red-500 text-sm font-medium"
             >
-              <Logout01Icon className="w-5 h-5 mr-3" />
+              <Logout01Icon className="w-4 h-4 mr-3" />
               <span>Logout</span>
             </button>
           </div>
@@ -185,31 +185,31 @@ const Dashboard = () => {
   return (
     <>
       <div 
-        className="flex h-screen bg-slate-200/60 dark:bg-neutral-800 backdrop-blur-sm relative"
+        className="flex h-screen bg-slate-100 dark:bg-[#040711] relative"
         onClick={handleBackdropClick}
       >
         {/* Mobile Header */}
         {isMobile && (
-          <div className="absolute top-0 left-0 right-0 z-50 bg-slate-100 dark:bg-neutral-900 border-b border-neutral-300 dark:border-neutral-700 p-4 flex justify-between items-center">
+          <div className="absolute top-0 left-0 right-0 z-50 bg-white/95 dark:bg-[#070c18]/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 p-4 flex justify-between items-center">
             <button
               onClick={toggleSidebar}
-              className="p-2 rounded-lg bg-neutral-200 dark:bg-neutral-800 hover:bg-neutral-300 dark:hover:bg-neutral-700 transition-colors"
+              className="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors"
             >
-              <Menu01Icon className="w-5 h-5 text-neutral-700 dark:text-neutral-300" />
+              <Menu01Icon className="w-5 h-5 text-slate-700 dark:text-slate-300" />
             </button>
-            <h1 className="text-lg font-semibold text-neutral-900 dark:text-neutral-100 capitalize">
+            <h1 className="text-lg font-semibold text-slate-900 dark:text-slate-100 capitalize">
               {activeTab.replace('-', ' ')}
             </h1>
             <div className="flex items-center gap-2">
               <ThemeToggle size={18} />
               <button
                 onClick={() => setShowProfileCard(!showProfileCard)}
-                className="w-8 h-8 rounded-full bg-neutral-200 dark:bg-neutral-800 flex items-center justify-center overflow-hidden border border-neutral-300 dark:border-neutral-700"
+                className="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center overflow-hidden border border-slate-300 dark:border-slate-700"
               >
                 {user?.image ? (
                   <img src={user.image} alt="Profile" className="w-full h-full object-cover" />
                 ) : (
-                  <UserIcon className="w-4 h-4 text-gray-400" />
+                  <UserIcon className="w-4 h-4 text-sky-500" />
                 )}
               </button>
             </div>
@@ -251,7 +251,7 @@ const Dashboard = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 bg-black bg-opacity-50 z-30"
+            className="fixed inset-0 bg-black/60 backdrop-blur-xs z-30"
             onClick={() => setSidebarOpen(false)}
           />
         )}
@@ -260,14 +260,14 @@ const Dashboard = () => {
         <div className={`flex-grow overflow-auto ${isMobile ? 'pt-16' : ''}`}>
           <motion.div
             key={activeTab}
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.3 }}
+            transition={{ duration: 0.25 }}
             className={`flex-1 ${
               isMobile 
                 ? 'max-w-full min-h-[calc(100vh-4rem)] m-0 rounded-none' 
                 : 'max-w-[100vw] min-h-[95%] m-2 rounded-2xl'
-            } bg-slate-50 dark:bg-neutral-900 backdrop-blur-sm border border-neutral-300 dark:border-neutral-700 shadow-md`}
+            } bg-white dark:bg-[#070c18] border border-slate-200 dark:border-slate-800/80 shadow-sm`}
           >
             {renderContent()}
           </motion.div>

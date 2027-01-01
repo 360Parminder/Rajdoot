@@ -68,24 +68,24 @@ const CancellationsRefunds = () => {
         animate={{ opacity: 1, y: 0 }}
         className="mb-8"
       >
-        <h1 className="text-3xl font-bold bg-gradient-to-r from-blue-400 to-purple-400 text-transparent bg-clip-text mb-2">
+        <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-slate-100 tracking-tight mb-2">
           Cancellations & Refunds
         </h1>
-        <p className="text-gray-400 max-w-2xl">
+        <p className="text-sm text-slate-500 dark:text-slate-400 max-w-2xl">
           Manage your plan cancellations and request refunds for services not received
         </p>
       </motion.div>
 
-      <div className="bg-gray-900/50 backdrop-blur-sm border border-gray-800 rounded-xl overflow-hidden mb-8">
-        <div className="flex border-b border-gray-800">
+      <div className="bg-slate-50/70 dark:bg-[#0a1122] backdrop-blur-sm border border-slate-200 dark:border-slate-800/80 rounded-2xl overflow-hidden mb-8 shadow-xs">
+        <div className="flex border-b border-slate-200 dark:border-slate-800">
           <button
-            className={`flex-1 py-3 px-4 text-center font-medium transition-colors ${activeTab === 'refund' ? 'text-white border-b-2 border-blue-500' : 'text-gray-400 hover:text-gray-200'}`}
+            className={`flex-1 py-3 px-4 text-center text-sm font-medium transition-colors ${activeTab === 'refund' ? 'text-sky-600 dark:text-sky-400 border-b-2 border-sky-500 font-semibold' : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'}`}
             onClick={() => setActiveTab('refund')}
           >
             Request Refund
           </button>
           <button
-            className={`flex-1 py-3 px-4 text-center font-medium transition-colors ${activeTab === 'cancel' ? 'text-white border-b-2 border-blue-500' : 'text-gray-400 hover:text-gray-200'}`}
+            className={`flex-1 py-3 px-4 text-center text-sm font-medium transition-colors ${activeTab === 'cancel' ? 'text-sky-600 dark:text-sky-400 border-b-2 border-sky-500 font-semibold' : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'}`}
             onClick={() => setActiveTab('cancel')}
           >
             Cancel Plan
@@ -99,21 +99,21 @@ const CancellationsRefunds = () => {
               animate={{ opacity: 1 }}
               transition={{ duration: 0.3 }}
             >
-              <h2 className="text-xl font-semibold text-gray-200 mb-4 flex items-center gap-2">
-                <CreditCardIcon className="w-5 h-5 text-blue-400" />
+              <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100 mb-4 flex items-center gap-2">
+                <CreditCardIcon className="w-5 h-5 text-sky-500" />
                 Request a Refund
               </h2>
-              <p className="text-gray-400 mb-6">
+              <p className="text-sm text-slate-600 dark:text-slate-400 mb-6 leading-relaxed">
                 You may request a refund if you've been charged but didn't receive the service. 
                 Refunds are processed within 3-5 business days.
               </p>
 
-              <div className="bg-gray-800/30 border border-gray-700 rounded-lg p-4 mb-6">
+              <div className="bg-slate-100/70 dark:bg-[#070c18] border border-slate-200 dark:border-slate-800 rounded-xl p-4 mb-6">
                 <div className="flex items-start gap-3">
-                  <Alert01Icon className="w-5 h-5 text-yellow-400 mt-0.5 flex-shrink-0" />
+                  <Alert01Icon className="w-5 h-5 text-amber-500 mt-0.5 flex-shrink-0" />
                   <div>
-                    <h3 className="text-sm font-medium text-gray-200 mb-1">Refund Policy</h3>
-                    <p className="text-sm text-gray-400">
+                    <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-200 mb-1">Refund Policy</h3>
+                    <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
                       Refunds are only available for payments where the service wasn't provided. 
                       Already consumed services or partially used plans are not eligible for refunds.
                     </p>
@@ -121,9 +121,9 @@ const CancellationsRefunds = () => {
                       href="https://merchant.razorpay.com/policy/Pb5NdiUQ3s3IUU/refund" 
                       target="_blank" 
                       rel="noopener noreferrer"
-                      className="text-blue-400 hover:text-blue-300 text-sm flex items-center gap-1 transition-colors"
+                      className="text-sky-600 dark:text-sky-400 hover:underline text-xs sm:text-sm font-medium flex items-center gap-1 mt-2 transition-colors"
                     >
-                      View complete refund policy <LinkSquare01Icon className="w-4 h-4" />
+                      View complete refund policy <LinkSquare01Icon className="w-3.5 h-3.5" />
                     </a>
                   </div>
                 </div>
@@ -131,11 +131,11 @@ const CancellationsRefunds = () => {
 
               <form onSubmit={handleRefundRequest}>
                 <div className="mb-6">
-                  <label className="block text-sm font-medium text-gray-300 mb-2">
+                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-2">
                     Reason for Refund
                   </label>
                   <textarea
-                    className="w-full bg-gray-800/50 border border-gray-700 rounded-lg py-2.5 px-4 text-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500/30 transition-all min-h-[120px]"
+                    className="w-full bg-slate-50 dark:bg-[#070c18] border border-slate-200 dark:border-slate-800 rounded-xl py-2.5 px-4 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500/30 focus:border-sky-500 transition-all min-h-[120px] text-sm"
                     placeholder="Please explain why you're requesting a refund..."
                     value={refundReason}
                     onChange={(e) => setRefundReason(e.target.value)}
@@ -144,20 +144,20 @@ const CancellationsRefunds = () => {
                 </div>
 
                 <motion.button
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
+                  whileHover={{ scale: 1.01 }}
+                  whileTap={{ scale: 0.99 }}
                   type="submit"
                   disabled={isProcessing}
-                  className="flex items-center justify-center gap-2 bg-gradient-to-r from-blue-600 to-purple-600 text-white py-3 px-6 rounded-lg hover:shadow-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="flex items-center justify-center gap-2 bg-gradient-to-r from-sky-500 to-sky-600 hover:from-sky-400 hover:to-sky-500 text-white py-2.5 px-6 rounded-xl font-semibold text-sm shadow-xs transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {isProcessing ? (
                     <>
-                      <Clock01Icon className="w-5 h-5 animate-pulse" />
+                      <Clock01Icon className="w-4 h-4 animate-pulse" />
                       <span>Processing...</span>
                     </>
                   ) : (
                     <>
-                      <CheckmarkBadge01Icon className="w-5 h-5" />
+                      <CheckmarkBadge01Icon className="w-4 h-4" />
                       <span>Submit Refund Request</span>
                     </>
                   )}
@@ -170,43 +170,43 @@ const CancellationsRefunds = () => {
               animate={{ opacity: 1 }}
               transition={{ duration: 0.3 }}
             >
-              <h2 className="text-xl font-semibold text-gray-200 mb-4 flex items-center gap-2">
-                <CancelCircleIcon className="w-5 h-5 text-red-400" />
+              <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100 mb-4 flex items-center gap-2">
+                <CancelCircleIcon className="w-5 h-5 text-red-500" />
                 Cancel Subscription Plan
               </h2>
-              <p className="text-gray-400 mb-6">
+              <p className="text-sm text-slate-600 dark:text-slate-400 mb-6 leading-relaxed">
                 You can cancel future renewals of your plan. Your access will continue until the end of the current billing period.
               </p>
 
               <div className="space-y-4">
-                {user?.plan.plans.map((plan) => (
-                  <div key={plan.id} className="bg-gray-800/30 border border-gray-700 rounded-lg p-4">
+                {user?.plan?.plans?.map((plan) => (
+                  <div key={plan.id} className="bg-slate-100/70 dark:bg-[#070c18] border border-slate-200 dark:border-slate-800 rounded-xl p-4">
                     <div className="flex justify-between items-start">
                       <div>
-                        <h3 className="font-medium text-gray-200">{plan.name}</h3>
-                        <p className="text-sm text-gray-400">
+                        <h3 className="font-semibold text-slate-900 dark:text-slate-200 text-sm">{plan.name}</h3>
+                        <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
                           {user.plan.status === 'active' ? (
-                            <>Active until <span className="text-gray-300">{new Date(new Date().setMonth(new Date(plan.expiryDate).getMonth() + 1)).toLocaleDateString('en-US', { month: 'short', day: 'numeric',year:'numeric' })}</span></>
+                            <>Active until <span className="text-slate-700 dark:text-slate-300 font-medium">{new Date(new Date().setMonth(new Date(plan.expiryDate).getMonth() + 1)).toLocaleDateString('en-US', { month: 'short', day: 'numeric',year:'numeric' })}</span></>
                           ) : plan.status === 'pending_cancellation' ? (
-                            <>Will expire on <span className="text-gray-300">{plan.nextBillingDate}</span></>
+                            <>Will expire on <span className="text-slate-700 dark:text-slate-300 font-medium">{plan.nextBillingDate}</span></>
                           ) : (
-                            <>Expired on <span className="text-gray-300">{plan.nextBillingDate}</span></>
+                            <>Expired on <span className="text-slate-700 dark:text-slate-300 font-medium">{plan.nextBillingDate}</span></>
                           )}
                         </p>
                       </div>
                       <div>
                         {plan.canCancel ? (
                           <motion.button
-                            whileHover={{ scale: 1.03 }}
-                            whileTap={{ scale: 0.97 }}
+                            whileHover={{ scale: 1.02 }}
+                            whileTap={{ scale: 0.98 }}
                             onClick={() => handlePlanCancellation(plan.id)}
                             disabled={isProcessing}
-                            className="px-4 py-2 bg-red-500/10 hover:bg-red-500/20 text-red-400 rounded-lg text-sm transition-colors disabled:opacity-50"
+                            className="px-3.5 py-1.5 bg-red-500/10 hover:bg-red-500/20 text-red-500 rounded-lg text-xs font-semibold transition-colors disabled:opacity-50"
                           >
                             Cancel Plan
                           </motion.button>
                         ) : (
-                          <span className="text-xs bg-gray-700 text-gray-400 px-3 py-1.5 rounded-full">
+                          <span className="text-xs bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400 px-3 py-1 rounded-full font-medium">
                             {plan.status === 'pending_cancellation' ? 'Cancellation Pending' : 'Not Cancelable'}
                           </span>
                         )}
@@ -216,12 +216,12 @@ const CancellationsRefunds = () => {
                 ))}
               </div>
 
-              <div className="bg-gray-800/30 border border-gray-700 rounded-lg p-4 mt-6">
+              <div className="bg-slate-100/70 dark:bg-[#070c18] border border-slate-200 dark:border-slate-800 rounded-xl p-4 mt-6">
                 <div className="flex items-start gap-3">
-                  <InformationCircleIcon className="w-5 h-5 text-blue-400 mt-0.5 flex-shrink-0" />
+                  <InformationCircleIcon className="w-5 h-5 text-sky-500 mt-0.5 flex-shrink-0" />
                   <div>
-                    <h3 className="text-sm font-medium text-gray-200 mb-1">Cancellation Policy</h3>
-                    <p className="text-sm text-gray-400">
+                    <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-200 mb-1">Cancellation Policy</h3>
+                    <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
                       Cancellations only affect future renewals. You'll maintain full access until the end of your current billing period. 
                       Already active plans cannot be canceled mid-cycle for refunds.
                     </p>

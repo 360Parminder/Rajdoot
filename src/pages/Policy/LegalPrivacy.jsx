@@ -20,9 +20,9 @@ const PrivacyPolicy = () => {
               <motion.button
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
-                className="inline-flex items-center text-blue-400 hover:text-blue-300 mb-6"
+                className="inline-flex items-center text-[#1642B8] hover:underline mb-6 font-medium text-sm"
               >
-                <ArrowLeft01Icon className="w-5 h-5 mr-2" />
+                <ArrowLeft01Icon className="w-4 h-4 mr-2" />
                 Back to Home
               </motion.button>
             </Link>
@@ -30,7 +30,7 @@ const PrivacyPolicy = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 }}
-              className="text-4xl font-bold bg-gradient-to-r from-blue-500 to-purple-500 text-transparent bg-clip-text mb-4"
+              className="text-4xl font-extrabold text-[#1642B8] mb-4"
             >
               Privacy Policy
             </motion.h1>
@@ -38,7 +38,7 @@ const PrivacyPolicy = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3 }}
-              className="text-gray-400"
+              className="text-slate-500 text-sm"
             >
               Last updated: April 5, 2024
             </motion.p>
@@ -49,12 +49,12 @@ const PrivacyPolicy = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4 }}
-            className="prose prose-invert max-w-none"
+            className="max-w-none"
           >
-            <div className="bg-gray-900/50 backdrop-blur-sm rounded-xl p-8 border border-gray-800">
+            <div className="bg-white rounded-2xl p-8 border border-slate-200 shadow-xs text-slate-700 [&_h2]:text-slate-950 [&_p]:text-slate-600 [&_li]:text-slate-600">
               <h2 className="text-2xl font-bold text-white mb-4">1. Introduction</h2>
               <p className="text-gray-300 mb-6">
-                At Rajdoot, we take your privacy seriously. This Privacy Policy explains how we collect,
+                At Rajdoot (operated by Webmint), we take your privacy seriously. This Privacy Policy explains how we collect,
                 use, disclose, and safeguard your information when you use our messaging API platform and
                 related services.
               </p>
@@ -131,8 +131,8 @@ const PrivacyPolicy = () => {
               <h2 className="text-2xl font-bold text-white mb-4">10. Contact Us</h2>
               <p className="text-gray-300">
                 If you have any questions about this Privacy Policy, please contact us at{' '}
-                <a href="mailto:360.parminder@gmail.com" className="text-blue-400 hover:text-blue-300">
-                360.parminder@gmail.com
+                <a href="mailto:support@rajdoot.pro" className="text-sky-400 hover:text-sky-300">
+                support@rajdoot.pro
                 </a>
               </p>
             </div>

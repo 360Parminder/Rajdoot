@@ -87,7 +87,7 @@ const APIReference = () => {
         { name: 'sender_id', type: 'string', required: false, description: 'Registered sender ID header (defaults to your account default).' }
       ],
       codeSamples: {
-        javascript: `fetch('https://api.rajdoot.wtf/message/send', {
+        javascript: `fetch('https://api.rajdoot.com/message/send', {
   method: 'POST',
   headers: {
     'Content-Type': 'application/json',
@@ -103,7 +103,7 @@ const APIReference = () => {
   .then(res => res.json())
   .then(data => console.log(data))
   .catch(err => console.error(err));`,
-        curl: `curl -X POST https://api.rajdoot.wtf/message/send \\
+        curl: `curl -X POST https://api.rajdoot.com/message/send \\
   -H "Content-Type: application/json" \\
   -H "x-api-id: YOUR_API_ID" \\
   -H "x-api-key: YOUR_API_KEY" \\
@@ -144,7 +144,7 @@ const APIReference = () => {
         { name: 'expiry_minutes', type: 'number', required: false, description: 'Validity duration in minutes before automatic expiration (default: 5).' }
       ],
       codeSamples: {
-        javascript: `fetch('https://api.rajdoot.wtf/message/sendOtp', {
+        javascript: `fetch('https://api.rajdoot.com/message/sendOtp', {
   method: 'POST',
   headers: {
     'Content-Type': 'application/json',
@@ -160,7 +160,7 @@ const APIReference = () => {
   .then(res => res.json())
   .then(data => console.log(data))
   .catch(err => console.error(err));`,
-        curl: `curl -X POST https://api.rajdoot.wtf/message/sendOtp \\
+        curl: `curl -X POST https://api.rajdoot.com/message/sendOtp \\
   -H "Content-Type: application/json" \\
   -H "x-api-id: YOUR_API_ID" \\
   -H "x-api-key: YOUR_API_KEY" \\
@@ -198,7 +198,7 @@ const APIReference = () => {
         { name: 'phone_number', type: 'string', required: true, description: 'Recipient phone number for validation.' }
       ],
       codeSamples: {
-        javascript: `fetch('https://api.rajdoot.wtf/message/verifyOtp', {
+        javascript: `fetch('https://api.rajdoot.com/message/verifyOtp', {
   method: 'POST',
   headers: {
     'Content-Type': 'application/json',
@@ -214,7 +214,7 @@ const APIReference = () => {
   .then(res => res.json())
   .then(data => console.log(data))
   .catch(err => console.error(err));`,
-        curl: `curl -X POST https://api.rajdoot.wtf/message/verifyOtp \\
+        curl: `curl -X POST https://api.rajdoot.com/message/verifyOtp \\
   -H "Content-Type: application/json" \\
   -H "x-api-id: YOUR_API_ID" \\
   -H "x-api-key: YOUR_API_KEY" \\
@@ -243,7 +243,7 @@ const APIReference = () => {
       ],
       params: [],
       codeSamples: {
-        javascript: `fetch('https://api.rajdoot.wtf/balance', {
+        javascript: `fetch('https://api.rajdoot.com/balance', {
   method: 'GET',
   headers: {
     'x-api-id': 'YOUR_API_ID',
@@ -253,7 +253,7 @@ const APIReference = () => {
   .then(res => res.json())
   .then(data => console.log(data))
   .catch(err => console.error(err));`,
-        curl: `curl -X GET https://api.rajdoot.wtf/balance \\
+        curl: `curl -X GET https://api.rajdoot.com/balance \\
   -H "x-api-id: YOUR_API_ID" \\
   -H "x-api-key: YOUR_API_KEY"`
       },
@@ -270,13 +270,13 @@ const APIReference = () => {
   const currentEndpoint = endpointsData[activeSection];
 
   return (
-    <div className={cn('flex', 'min-h-screen', 'bg-white', 'dark:bg-neutral-950', 'pt-16', 'font-sans', 'text-left')}>
+    <div className={cn('flex', 'min-h-screen', 'bg-[#F5F7FB]', 'dark:bg-[#050C20]', 'pt-16', 'font-sans', 'text-left', 'transition-colors', 'duration-300')}>
       {/* Sidebar Navigation */}
-      <aside className={cn('w-[280px]', 'hidden', 'md:block', 'flex-shrink-0', 'border-r', 'border-neutral-200', 'dark:border-neutral-800', 'h-[calc(100vh-64px)]', 'sticky', 'top-16', 'overflow-y-auto')}>
+      <aside className={cn('w-[280px]', 'hidden', 'md:block', 'flex-shrink-0', 'border-r', 'border-slate-200', 'dark:border-blue-900/50', 'bg-[#EAEEF6]', 'dark:bg-[#081330]', 'h-[calc(100vh-64px)]', 'sticky', 'top-16', 'overflow-y-auto')}>
         <nav className={cn('p-4', 'space-y-6', 'mt-2')}>
           {/* Search Box */}
           <div className="relative mb-2">
-            <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-neutral-400">
+            <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
               <Search01Icon size={15} />
             </div>
             <input
@@ -286,11 +286,11 @@ const APIReference = () => {
               onChange={(e) => setSearchQuery(e.target.value)}
               className={cn(
                 'w-full', 'pl-9', 'pr-3', 'py-1.5', 'text-[13px]',
-                'bg-neutral-50', 'dark:bg-neutral-900',
-                'border', 'border-neutral-200', 'dark:border-neutral-800',
-                'rounded-lg', 'text-neutral-900', 'dark:text-white',
-                'placeholder-neutral-400',
-                'focus:outline-none', 'focus:ring-1', 'focus:ring-neutral-400', 'dark:focus:ring-neutral-600'
+                'bg-slate-100', 'dark:bg-[#0a1122]',
+                'border', 'border-slate-200', 'dark:border-slate-800',
+                'rounded-lg', 'text-slate-900', 'dark:text-white',
+                'placeholder-slate-400',
+                'focus:outline-none', 'focus:ring-2', 'focus:ring-sky-500/30', 'focus:border-sky-500'
               )}
             />
           </div>
@@ -305,7 +305,7 @@ const APIReference = () => {
             return (
               <div key={index}>
                 {group.title && (
-                  <h4 className={cn('text-[12px]', 'font-semibold', 'text-neutral-500', 'dark:text-neutral-400', 'mb-2', 'px-3')}>
+                  <h4 className={cn('text-[12px]', 'font-semibold', 'text-slate-400', 'uppercase', 'tracking-wider', 'mb-2', 'px-3')}>
                     {group.title}
                   </h4>
                 )}
@@ -318,10 +318,10 @@ const APIReference = () => {
                             to={item.path}
                             className={cn(
                               'w-full', 'flex', 'items-center', 'justify-between', 'px-3', 'py-1.5',
-                              'text-[14px]', 'rounded-md', 'transition-colors',
-                              'text-neutral-600', 'dark:text-neutral-400',
-                              'hover:bg-neutral-50', 'dark:hover:bg-neutral-800/50',
-                              'hover:text-neutral-900', 'dark:hover:text-neutral-200'
+                              'text-[14px]', 'rounded-lg', 'transition-colors',
+                              'text-slate-600', 'dark:text-slate-400',
+                              'hover:bg-slate-100', 'dark:hover:bg-slate-800/50',
+                              'hover:text-slate-900', 'dark:hover:text-slate-200'
                             )}
                           >
                             <div className="flex items-center gap-2.5">
@@ -341,10 +341,10 @@ const APIReference = () => {
                           onClick={() => setActiveSection(item.id)}
                           className={cn(
                             'w-full', 'flex', 'items-center', 'justify-between', 'px-3', 'py-1.5',
-                            'text-[14px]', 'rounded-md', 'transition-colors',
+                            'text-[14px]', 'rounded-lg', 'transition-colors',
                             isActive
-                              ? 'bg-neutral-100 dark:bg-neutral-800 text-neutral-900 dark:text-white font-medium'
-                              : 'text-neutral-600 dark:text-neutral-400 hover:bg-neutral-50 dark:hover:bg-neutral-800/50 hover:text-neutral-900 dark:hover:text-neutral-200'
+                              ? 'bg-sky-50 dark:bg-sky-950/60 text-sky-600 dark:text-sky-400 font-semibold border-l-2 border-sky-500'
+                              : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50 hover:text-slate-900 dark:hover:text-slate-200'
                           )}
                         >
                           <div className="flex items-center gap-2.5">
@@ -354,9 +354,9 @@ const APIReference = () => {
                           {item.method && (
                             <span className={cn(
                               'text-[10px]', 'font-mono', 'font-semibold', 'px-1.5', 'py-0.5', 'rounded',
-                              item.method === 'POST'
-                                ? 'bg-neutral-200 dark:bg-neutral-700 text-neutral-800 dark:text-neutral-200'
-                                : 'bg-neutral-200 dark:bg-neutral-700 text-neutral-800 dark:text-neutral-200'
+                              isActive
+                                ? 'bg-sky-500/20 text-sky-600 dark:text-sky-300'
+                                : 'bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300'
                             )}>
                               {item.method}
                             </span>
@@ -403,35 +403,35 @@ const APIReference = () => {
           {activeSection === 'overview' && (
             <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }}>
               <div className="mb-10">
-                <span className={cn('text-[14px]', 'font-medium', 'text-neutral-500', 'dark:text-neutral-400', 'mb-3', 'block', 'underline', 'decoration-neutral-300', 'dark:decoration-neutral-700', 'underline-offset-4')}>
+                <span className={cn('text-xs', 'font-semibold', 'tracking-wider', 'uppercase', 'text-sky-600', 'dark:text-sky-400', 'mb-3', 'block')}>
                   API Reference
                 </span>
-                <h1 className={cn('text-3xl', 'md:text-[38px]', 'leading-tight', 'font-bold', 'text-neutral-900', 'dark:text-white', 'tracking-tight', 'mb-3')}>
+                <h1 className={cn('text-3xl', 'md:text-[38px]', 'leading-tight', 'font-bold', 'text-slate-950', 'dark:text-white', 'tracking-tight', 'mb-3')}>
                   Developer Resources & API
                 </h1>
-                <p className={cn('text-[15px]', 'text-neutral-600', 'dark:text-neutral-400', 'leading-relaxed')}>
+                <p className={cn('text-[15px]', 'text-slate-600', 'dark:text-slate-400', 'leading-relaxed')}>
                   The Rajdoot REST API is organized around predictable HTTP verbs, URL structures, and standard JSON response payloads. All requests require authentication headers.
                 </p>
               </div>
 
               {/* Base URL Card */}
-              <div className={cn('border', 'border-neutral-200', 'dark:border-neutral-800', 'rounded-xl', 'p-5', 'bg-neutral-50', 'dark:bg-neutral-900/50', 'mb-10', 'flex', 'items-center', 'justify-between')}>
+              <div className={cn('border', 'border-slate-200', 'dark:border-slate-800/80', 'rounded-2xl', 'p-5', 'bg-white', 'dark:bg-[#070c18]', 'shadow-xs', 'mb-10', 'flex', 'items-center', 'justify-between')}>
                 <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-lg bg-neutral-200 dark:bg-neutral-800 flex items-center justify-center text-neutral-700 dark:text-neutral-300">
+                  <div className="w-10 h-10 rounded-xl bg-sky-500/10 text-sky-500 flex items-center justify-center">
                     <CloudServerIcon size={18} />
                   </div>
                   <div>
-                    <div className="text-[11px] font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
+                    <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
                       Root Production URL
                     </div>
-                    <code className="text-[14px] font-mono font-medium text-neutral-900 dark:text-white">
-                      https://api.rajdoot.wtf
+                    <code className="text-[14px] font-mono font-medium text-slate-950 dark:text-white">
+                      https://api.rajdoot.com
                     </code>
                   </div>
                 </div>
                 <button
-                  onClick={() => copyToClipboard('https://api.rajdoot.wtf', 'base-url-overview')}
-                  className="px-3 py-1.5 rounded-md text-[13px] font-medium border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-700 transition-colors flex items-center gap-1.5"
+                  onClick={() => copyToClipboard('https://api.rajdoot.com', 'base-url-overview')}
+                  className="px-3.5 py-1.5 rounded-lg text-[13px] font-semibold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors flex items-center gap-1.5 shadow-2xs"
                 >
                   {copiedCode === 'base-url-overview' ? (
                     <>
@@ -448,7 +448,7 @@ const APIReference = () => {
               </div>
 
               {/* Quick Jump Cards */}
-              <h3 className="text-sm font-semibold text-neutral-900 dark:text-white mb-4">
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-4">
                 Primary Endpoints
               </h3>
               <div className="grid sm:grid-cols-2 gap-4 mb-12">
@@ -461,15 +461,15 @@ const APIReference = () => {
                   <div
                     key={idx}
                     onClick={() => setActiveSection(item.id)}
-                    className="border border-neutral-200 dark:border-neutral-800 rounded-xl p-5 hover:border-neutral-400 dark:hover:border-neutral-600 transition-all cursor-pointer bg-white dark:bg-neutral-900"
+                    className="border border-slate-200 dark:border-slate-800/80 rounded-2xl p-5 hover:border-sky-500/40 dark:hover:border-sky-500/40 transition-all cursor-pointer bg-white dark:bg-[#070c18] shadow-xs"
                   >
                     <div className="flex items-center justify-between mb-2">
-                      <h4 className="text-[15px] font-semibold text-neutral-900 dark:text-white">{item.title}</h4>
-                      <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300">
+                      <h4 className="text-[15px] font-semibold text-slate-900 dark:text-white">{item.title}</h4>
+                      <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded bg-sky-500/10 text-sky-600 dark:text-sky-400">
                         {item.method}
                       </span>
                     </div>
-                    <p className="text-[13px] text-neutral-500 dark:text-neutral-400">
+                    <p className="text-[13px] text-slate-500 dark:text-slate-400">
                       {item.desc}
                     </p>
                   </div>
@@ -681,14 +681,14 @@ const APIReference = () => {
               {/* Code Examples */}
               <div>
                 <div className="flex items-center justify-between mb-2">
-                  <div className="flex items-center gap-1 p-0.5 bg-neutral-100 dark:bg-neutral-900 rounded-lg border border-neutral-200 dark:border-neutral-800">
+                  <div className="flex items-center gap-1 p-0.5 bg-slate-100 dark:bg-[#0a1122] rounded-xl border border-slate-200 dark:border-slate-800">
                     <button
                       onClick={() => setActiveTab(currentEndpoint.id, 'javascript')}
                       className={cn(
-                        'px-3 py-1 text-xs rounded-md font-medium transition-colors',
+                        'px-3 py-1.5 text-xs rounded-lg font-semibold transition-all',
                         getActiveTab(currentEndpoint.id) === 'javascript'
-                          ? 'bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white shadow-xs'
-                          : 'text-neutral-500 hover:text-neutral-900 dark:hover:text-white'
+                          ? 'bg-sky-50 dark:bg-sky-950/60 text-sky-600 dark:text-sky-400 shadow-2xs'
+                          : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
                       )}
                     >
                       JavaScript (fetch)
@@ -696,10 +696,10 @@ const APIReference = () => {
                     <button
                       onClick={() => setActiveTab(currentEndpoint.id, 'curl')}
                       className={cn(
-                        'px-3 py-1 text-xs rounded-md font-medium transition-colors',
+                        'px-3 py-1.5 text-xs rounded-lg font-semibold transition-all',
                         getActiveTab(currentEndpoint.id) === 'curl'
-                          ? 'bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white shadow-xs'
-                          : 'text-neutral-500 hover:text-neutral-900 dark:hover:text-white'
+                          ? 'bg-sky-50 dark:bg-sky-950/60 text-sky-600 dark:text-sky-400 shadow-2xs'
+                          : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
                       )}
                     >
                       cURL
@@ -708,7 +708,7 @@ const APIReference = () => {
 
                   <button
                     onClick={() => copyToClipboard(currentEndpoint.codeSamples[getActiveTab(currentEndpoint.id)], `${currentEndpoint.id}-code`)}
-                    className="flex items-center gap-1.5 px-2.5 py-1 text-xs rounded-md border border-neutral-200 dark:border-neutral-800 text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white transition-colors"
+                    className="flex items-center gap-1.5 px-3 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors"
                   >
                     {copiedCode === `${currentEndpoint.id}-code` ? (
                       <>
@@ -724,8 +724,8 @@ const APIReference = () => {
                   </button>
                 </div>
 
-                <div className="border border-neutral-800 rounded-xl overflow-hidden bg-neutral-950">
-                  <pre className="p-4 text-[13px] font-mono text-neutral-200 overflow-x-auto leading-relaxed">
+                <div className="border border-slate-800 rounded-2xl overflow-hidden bg-slate-950 dark:bg-[#070c18] shadow-inner">
+                  <pre className="p-4 text-[13px] font-mono text-slate-200 overflow-x-auto leading-relaxed">
                     <code>{currentEndpoint.codeSamples[getActiveTab(currentEndpoint.id)]}</code>
                   </pre>
                 </div>
@@ -735,16 +735,16 @@ const APIReference = () => {
               <div>
                 <div className="flex items-center justify-between mb-2">
                   <div className="flex items-center gap-2">
-                    <span className="text-[13px] font-semibold text-neutral-900 dark:text-white">
+                    <span className="text-[13px] font-semibold text-slate-900 dark:text-white">
                       Response
                     </span>
-                    <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                    <span className="text-[11px] font-mono font-semibold px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
                       200 OK
                     </span>
                   </div>
                   <button
                     onClick={() => copyToClipboard(JSON.stringify(currentEndpoint.response, null, 2), `${currentEndpoint.id}-response`)}
-                    className="flex items-center gap-1.5 px-2.5 py-1 text-xs rounded-md border border-neutral-200 dark:border-neutral-800 text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white transition-colors"
+                    className="flex items-center gap-1.5 px-3 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors"
                   >
                     {copiedCode === `${currentEndpoint.id}-response` ? (
                       <>
@@ -759,8 +759,8 @@ const APIReference = () => {
                     )}
                   </button>
                 </div>
-                <div className="border border-neutral-800 rounded-xl overflow-hidden bg-neutral-950">
-                  <pre className="p-4 text-[13px] font-mono text-neutral-200 overflow-x-auto leading-relaxed">
+                <div className="border border-slate-800 rounded-2xl overflow-hidden bg-slate-950 dark:bg-[#070c18] shadow-inner">
+                  <pre className="p-4 text-[13px] font-mono text-slate-200 overflow-x-auto leading-relaxed">
                     <code>{JSON.stringify(currentEndpoint.response, null, 2)}</code>
                   </pre>
                 </div>

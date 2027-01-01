@@ -1,201 +1,213 @@
 import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
-import { useNavigate, Link } from 'react-router-dom';
+import { motion as Motion, AnimatePresence } from 'motion/react';
+import { Link, useLocation } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth';
-import icon from '../../assets/image/icon.png';
+import RajdootLogo from '../Common/RajdootLogo';
+import { ArrowRight01Icon as ArrowRight, DashboardSquare01Icon as LayoutDashboard } from 'hugeicons-react';
 
 const Header = () => {
-  const navigate = useNavigate();
-  const { user, logout } = useAuth();
+  const location = useLocation();
+  const { user } = useAuth();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
 
-  // Handle scroll for adding border/shadow
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 10);
+      setIsScrolled(window.scrollY > 20);
     };
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Close menu when navigating
   useEffect(() => {
     setIsMenuOpen(false);
-  }, [navigate]);
+  }, [location.pathname]);
 
   useEffect(() => {
-    if (isMenuOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = 'unset';
-    }
+    document.body.style.overflow = isMenuOpen ? 'hidden' : 'unset';
     return () => {
       document.body.style.overflow = 'unset';
     };
   }, [isMenuOpen]);
 
   const menuItems = [
-    { name: "About us", path: "/about" },
-    { name: "Features", path: "/features" },
-    { name: "Pricing", path: "/plans" },
-    { name: "Docs", path: "/docs" },
-    { name: "Resources", path: "/api-reference" },
+    { name: 'Features', path: '/features' },
+    { name: 'Docs', path: '/docs' },
+    { name: 'Pricing', path: '/plans' },
+    { name: 'Contact', path: '/contact' },
   ];
 
-  const toggleMenu = () => {
-    setIsMenuOpen(!isMenuOpen);
-  };
+  const isLandingTop = location.pathname === '/' && !isScrolled;
 
   return (
     <>
-      {/* Top Accent Stripe */}
-      <div className="fixed top-0 left-0 w-full h-[3px] bg-[#E8825C] z-50" />
-
       <header
-        className={`fixed top-[3px] left-0 w-full z-40 transition-all duration-200 bg-white/95 dark:bg-neutral-900/95 backdrop-blur-md border-b border-neutral-200/80 dark:border-neutral-800/80 ${
-          isScrolled ? 'py-2.5 shadow-sm' : 'py-3'
+        className={`fixed top-0 left-0 w-full z-40 transition-all duration-200 ${
+          isLandingTop
+            ? 'py-4 bg-transparent text-white'
+            : isScrolled
+            ? 'py-3 bg-white/95 dark:bg-[#06122B]/95 backdrop-blur-md border-b border-slate-200/80 dark:border-blue-900/50 shadow-xs'
+            : 'py-3.5 bg-[#0E36A8] dark:bg-[#061542] text-white border-b border-white/10'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8 flex justify-between items-center">
-          
-          {/* Left: Logo & Navigation Links Grouped Together */}
-          <div className="flex items-center gap-7 md:gap-9">
-            <Link 
-              to="/" 
-              className="flex items-center gap-2 cursor-pointer select-none"
-            >
-              <div className="w-7 h-7 flex items-center justify-center">
-                <img src={icon} alt="Rajdoot Logo" className="w-full h-full object-contain" />
-              </div>
-              <span className="text-[17px] font-semibold text-neutral-900 dark:text-neutral-100 tracking-tight">
-                rajdoot
-              </span>
-            </Link>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center">
+          {/* Left: Brand Logo */}
+          <Link to="/" className="outline-none">
+            <RajdootLogo
+              size="md"
+              showBadge={false}
+              className={isLandingTop || !isScrolled ? '!text-white' : '!text-slate-900'}
+            />
+          </Link>
 
-            {/* Desktop Navigation (Left aligned next to logo) */}
-            <nav className="hidden md:flex items-center space-x-6">
-              {menuItems.map((item, index) => (
+          {/* Center: Minimal Nav Links */}
+          <nav className="hidden lg:flex items-center gap-7">
+            {menuItems.map((item) => {
+              const isActive = location.pathname === item.path;
+              return (
                 <Link
-                  key={index}
+                  key={item.path}
                   to={item.path}
-                  className="text-[14px] text-neutral-600 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white font-medium transition-colors"
+                  className={`text-xs font-medium transition-colors ${
+                    isLandingTop || !isScrolled
+                      ? isActive
+                        ? 'text-white font-semibold'
+                        : 'text-white/80 hover:text-white'
+                      : isActive
+                      ? 'text-[#0E36A8] dark:text-sky-400 font-semibold'
+                      : 'text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white'
+                  }`}
                 >
                   {item.name}
                 </Link>
-              ))}
-            </nav>
-          </div>
+              );
+            })}
+          </nav>
 
-          {/* Right: Auth Buttons */}
-          <div className="hidden md:flex items-center gap-3">
+          {/* Right: Rectangular CTA with Arrow Box + Status Dot */}
+          <div className="hidden lg:flex items-center gap-3">
             {user ? (
-              <>
-                <Link to="/dashboard">
-                  <button className="px-4 py-1.5 bg-[#EA580C] hover:bg-[#D4703E] text-white text-sm font-medium rounded-lg transition-colors shadow-sm">
-                    Dashboard
-                  </button>
-                </Link>
-                <div className="w-8 h-8 rounded-full overflow-hidden border border-neutral-200 dark:border-neutral-700">
-                  <img className="w-full h-full object-cover" src={user?.image} alt="profile" />
-                </div>
-              </>
+              <Link
+                to="/dashboard"
+                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-md bg-white text-slate-950 hover:bg-sky-50 text-xs font-semibold shadow-xs transition-colors"
+              >
+                <LayoutDashboard size={13} />
+                <span>Dashboard</span>
+              </Link>
             ) : (
               <>
-                <Link 
+                <Link
                   to="/login"
-                  className="px-4 py-1.5 text-sm font-medium text-neutral-700 dark:text-neutral-200 bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-lg hover:bg-neutral-50 dark:hover:bg-neutral-700/60 transition-colors shadow-sm"
+                  className={`text-xs font-medium px-2.5 py-1.5 rounded-md transition-colors ${
+                    isLandingTop || !isScrolled
+                      ? 'text-white/85 hover:text-white'
+                      : 'text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white'
+                  }`}
                 >
-                  Login
+                  Log In
                 </Link>
-                <Link to="/register">
-                  <button className="px-4 py-1.5 bg-[#EA580C] hover:bg-[#D4703E] text-white text-sm font-medium rounded-lg transition-colors shadow-sm">
-                    Start free trial
-                  </button>
+                <Link
+                  to="/register"
+                  className={`inline-flex items-center gap-2 pl-3 pr-1.5 py-1.5 rounded-md text-xs font-semibold shadow-xs transition-colors ${
+                    isLandingTop || !isScrolled
+                      ? 'bg-white text-slate-950 hover:bg-sky-50'
+                      : 'bg-[#0E36A8] text-white hover:bg-[#1442B8]'
+                  }`}
+                >
+                  <span>Get Started</span>
+                  <span
+                    className={`w-5 h-5 rounded-xs flex items-center justify-center ${
+                      isLandingTop || !isScrolled
+                        ? 'bg-slate-950 text-white'
+                        : 'bg-white text-[#0E36A8]'
+                    }`}
+                  >
+                    <ArrowRight size={11} />
+                  </span>
                 </Link>
               </>
             )}
+            <span
+              className="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"
+              title="All systems operational"
+            />
           </div>
 
           {/* Mobile Menu Button */}
-          <button
-            className="md:hidden flex flex-col justify-center items-center w-8 h-8 z-50 relative"
-            onClick={toggleMenu}
-            aria-label="Toggle menu"
-          >
-            <motion.span
-              className="w-6 h-0.5 bg-neutral-900 dark:bg-neutral-100 mb-1.5 rounded-full transition-colors"
-              animate={isMenuOpen ? { rotate: 45, y: 8 } : { rotate: 0, y: 0 }}
-              transition={{ duration: 0.3 }}
-            />
-            <motion.span
-              className="w-6 h-0.5 bg-neutral-900 dark:bg-neutral-100 mb-1.5 rounded-full transition-colors"
-              animate={isMenuOpen ? { opacity: 0 } : { opacity: 1 }}
-              transition={{ duration: 0.3 }}
-            />
-            <motion.span
-              className="w-6 h-0.5 bg-neutral-900 dark:bg-neutral-100 rounded-full transition-colors"
-              animate={isMenuOpen ? { rotate: -45, y: -8 } : { rotate: 0, y: 0 }}
-              transition={{ duration: 0.3 }}
-            />
-          </button>
+          <div className="flex lg:hidden items-center">
+            <button
+              className="flex flex-col justify-center items-center w-9 h-9 rounded-lg border border-white/25 bg-white/10 p-2 z-50 relative"
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+              aria-label="Toggle navigation menu"
+            >
+              <Motion.span
+                className="w-5 h-0.5 bg-current mb-1 rounded-full"
+                animate={isMenuOpen ? { rotate: 45, y: 6 } : { rotate: 0, y: 0 }}
+                transition={{ duration: 0.2 }}
+              />
+              <Motion.span
+                className="w-5 h-0.5 bg-current mb-1 rounded-full"
+                animate={isMenuOpen ? { opacity: 0 } : { opacity: 1 }}
+                transition={{ duration: 0.2 }}
+              />
+              <Motion.span
+                className="w-5 h-0.5 bg-current rounded-full"
+                animate={isMenuOpen ? { rotate: -45, y: -6 } : { rotate: 0, y: 0 }}
+                transition={{ duration: 0.2 }}
+              />
+            </button>
+          </div>
         </div>
       </header>
 
       {/* Mobile Menu Overlay */}
       <AnimatePresence>
         {isMenuOpen && (
-          <motion.div
-            className="fixed inset-0 bg-white dark:bg-neutral-900 z-40 md:hidden pt-24 px-6 flex flex-col"
-            initial={{ opacity: 0, y: -20 }}
+          <Motion.div
+            className="fixed inset-0 bg-[#081A52]/95 backdrop-blur-xl z-40 lg:hidden pt-24 px-6 pb-8 flex flex-col justify-between overflow-y-auto text-white"
+            initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.3 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.2 }}
           >
-            <nav className="flex flex-col space-y-6 text-center mt-8">
-              {menuItems.map((item, index) => (
+            <nav className="flex flex-col space-y-2">
+              {menuItems.map((item) => (
                 <Link
-                  key={index}
+                  key={item.path}
                   to={item.path}
-                  className="text-2xl font-semibold text-neutral-900 dark:text-neutral-100 hover:text-[#E8825C] transition-colors"
+                  className="flex items-center justify-between px-3 py-3 rounded-xl text-base font-medium hover:bg-white/10 transition-colors"
                 >
-                  {item.name}
+                  <span>{item.name}</span>
+                  <ArrowRight size={16} className="text-sky-300" />
                 </Link>
               ))}
             </nav>
 
-            <div className="mt-auto mb-12 flex flex-col gap-4">
+            <div className="pt-6 border-t border-white/15 flex flex-col gap-3">
               {user ? (
-                <>
-                  <div className="flex items-center justify-center gap-3 mb-4">
-                    <img className="w-12 h-12 rounded-full border border-neutral-200" src={user?.image} alt="profile" />
-                    <div className="text-left">
-                      <p className="font-semibold text-neutral-900 dark:text-neutral-100">{user?.name}</p>
-                      <p className="text-sm text-neutral-500">{user?.email}</p>
-                    </div>
-                  </div>
-                  <Link to="/dashboard" className="w-full">
-                    <button className="w-full py-4 bg-neutral-900 dark:bg-neutral-100 text-white dark:text-neutral-900 text-lg font-semibold rounded-xl">
-                      Dashboard
-                    </button>
-                  </Link>
-                </>
+                <Link to="/dashboard" className="w-full">
+                  <button className="w-full py-3 bg-white text-slate-950 font-semibold rounded-lg flex items-center justify-center gap-2 text-sm">
+                    <LayoutDashboard size={16} />
+                    <span>Dashboard</span>
+                  </button>
+                </Link>
               ) : (
                 <>
                   <Link to="/login" className="w-full">
-                    <button className="w-full py-3.5 bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 text-neutral-800 dark:text-neutral-100 text-base font-medium rounded-xl shadow-sm">
-                      Login
+                    <button className="w-full py-3 border border-white/25 bg-white/10 text-white font-semibold rounded-lg text-sm">
+                      Log In
                     </button>
                   </Link>
                   <Link to="/register" className="w-full">
-                    <button className="w-full py-3.5 bg-[#EA580C] hover:bg-[#D4703E] text-white text-base font-medium rounded-xl shadow-md shadow-[#EA580C]/20">
-                      Start free trial
+                    <button className="w-full py-3 bg-white text-slate-950 font-semibold rounded-lg flex items-center justify-center gap-2 text-sm">
+                      <span>Get Started</span>
+                      <ArrowRight size={15} />
                     </button>
                   </Link>
                 </>
               )}
             </div>
-          </motion.div>
+          </Motion.div>
         )}
       </AnimatePresence>
     </>

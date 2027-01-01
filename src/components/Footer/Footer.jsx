@@ -1,71 +1,100 @@
 import React from 'react';
-import { useNavigate } from 'react-router-dom';
-import { NewTwitterIcon, Facebook01Icon, InstagramIcon, GithubIcon } from 'hugeicons-react';
-import { motion } from 'motion/react';
-import { cn } from "../../lib/utils";
-import icon from '../../assets/image/icon.png';
+import { Link } from 'react-router-dom';
+import RajdootLogo from '../Common/RajdootLogo';
+import { GithubIcon as Github, NewTwitterIcon as Twitter, Linkedin01Icon as Linkedin } from 'hugeicons-react';
 
 const Footer = () => {
-  const navigate = useNavigate();
-
-  const navLinks = [
-    { name: 'About', path: '/about' },
-    { name: 'Features', path: '/features' },
-    { name: 'Works', path: '#' },
-    { name: 'Support', path: '/contact' },
-    { name: 'Help', path: '/docs' },
-  ];
-
   return (
-    <footer className={cn('w-full', 'bg-white', 'dark:bg-neutral-900', 'text-neutral-900', 'dark:text-neutral-100', 'py-16', 'mt-auto', 'border-t', 'border-neutral-100', 'dark:border-neutral-800')}>
-      <div className={cn('max-w-4xl', 'mx-auto', 'px-6', 'flex', 'flex-col', 'items-center')}>
-        {/* Logo */}
-        <motion.div
-          className={cn('flex', 'items-center', 'gap-2', 'mb-10', 'cursor-pointer')}
-          onClick={() => navigate('/')}
-          whileHover={{ scale: 1.05 }}
-        >
-          <img src={icon} alt="Rajdoot Logo" className="w-6 h-6 object-contain" />
-          <span className={cn('font-bold', 'text-xl', 'tracking-widest')}>RAJDOOT</span>
-        </motion.div>
+    <footer className="w-full bg-white dark:bg-[#050C20] text-slate-600 dark:text-slate-400 border-t border-slate-200 dark:border-blue-900/50 pt-14 pb-8 transition-colors">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-slate-200 dark:border-blue-900/40">
+          {/* Left: Bold Editorial Brand Wordmark */}
+          <div className="md:col-span-6 flex items-start">
+            <Link to="/" className="w-fit">
+              <RajdootLogo
+                size="lg"
+                showBadge={false}
+                className="[&_span]:text-3xl sm:[&_span]:text-4xl [&_span]:tracking-tight"
+              />
+            </Link>
+          </div>
 
-        {/* Navigation Links */}
-        <nav className={cn('flex', 'flex-wrap', 'justify-center', 'gap-x-10', 'gap-y-4', 'mb-10')}>
-          {navLinks.map((link, index) => (
-            <button
-              key={index}
-              onClick={() => link.path !== '#' && navigate(link.path)}
-              className={cn('text-neutral-600', 'dark:text-neutral-400', 'hover:text-neutral-900', 'dark:hover:text-white', 'font-medium', 'transition-colors')}
-            >
-              {link.name}
-            </button>
-          ))}
-        </nav>
+          {/* Right: 3 Compact Columns */}
+          <div className="md:col-span-2 space-y-2.5 text-xs">
+            <h4 className="font-semibold uppercase tracking-wider text-slate-900 dark:text-white">
+              Product
+            </h4>
+            <ul className="space-y-2">
+              <li><Link to="/features" className="hover:text-[#0E36A8] dark:hover:text-sky-400 transition-colors">Features</Link></li>
+              <li><Link to="/docs" className="hover:text-[#0E36A8] dark:hover:text-sky-400 transition-colors">Documentation</Link></li>
+              <li><Link to="/api-reference" className="hover:text-[#0E36A8] dark:hover:text-sky-400 transition-colors">API Reference</Link></li>
+              <li><Link to="/plans" className="hover:text-[#0E36A8] dark:hover:text-sky-400 transition-colors">Pricing</Link></li>
+            </ul>
+          </div>
 
-        {/* Decorative Divider */}
-        <div className={cn('text-neutral-200', 'dark:text-neutral-800', 'tracking-[0.2em]', 'text-sm', 'mb-10', 'select-none', 'overflow-hidden', 'whitespace-nowrap', 'max-w-full')}>
-          //////////////////////////////////////////////////
+          <div className="md:col-span-2 space-y-2.5 text-xs">
+            <h4 className="font-semibold uppercase tracking-wider text-slate-900 dark:text-white">
+              Company
+            </h4>
+            <ul className="space-y-2">
+              <li><Link to="/about" className="hover:text-[#0E36A8] dark:hover:text-sky-400 transition-colors">About</Link></li>
+              <li><Link to="/contact" className="hover:text-[#0E36A8] dark:hover:text-sky-400 transition-colors">Contact</Link></li>
+              <li><a href="https://github.com/360Parminder/Rajdoot" target="_blank" rel="noopener noreferrer" className="hover:text-[#0E36A8] dark:hover:text-sky-400 transition-colors">GitHub</a></li>
+            </ul>
+          </div>
+
+          <div className="md:col-span-2 space-y-2.5 text-xs">
+            <h4 className="font-semibold uppercase tracking-wider text-slate-900 dark:text-white">
+              Support
+            </h4>
+            <ul className="space-y-2">
+              <li><Link to="/terms-of-service" className="hover:text-[#0E36A8] dark:hover:text-sky-400 transition-colors">Terms of Service</Link></li>
+              <li><Link to="/privacy-policy" className="hover:text-[#0E36A8] dark:hover:text-sky-400 transition-colors">Privacy Policy</Link></li>
+              <li><Link to="/cookie-policy" className="hover:text-[#0E36A8] dark:hover:text-sky-400 transition-colors">Cookie Policy</Link></li>
+              <li><a href="mailto:support@rajdoot.pro" className="hover:text-[#0E36A8] dark:hover:text-sky-400 transition-colors">support@rajdoot.pro</a></li>
+            </ul>
+          </div>
         </div>
 
-        {/* Social Icons */}
-        <div className={cn('flex', 'gap-8', 'mb-10')}>
-          <a href="https://x.com/360parminder" className={cn('text-neutral-600', 'dark:text-neutral-400', 'hover:text-neutral-900', 'dark:hover:text-white', 'transition-colors')} aria-label="Twitter">
-            <NewTwitterIcon size={20} strokeWidth={2} />
-          </a>
-          {/* <a href="#" className={cn('text-neutral-600', 'dark:text-neutral-400', 'hover:text-neutral-900', 'dark:hover:text-white', 'transition-colors')} aria-label="Facebook">
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-slate-500">
+          <span>© {new Date().getFullYear()} Webmint. All rights reserved.</span>
 
-          </a>
-          <a href="#" className={cn('text-neutral-600', 'dark:text-neutral-400', 'hover:text-neutral-900', 'dark:hover:text-white', 'transition-colors')} aria-label="Instagram">
+          <div className="flex items-center gap-5">
+            <div className="inline-flex items-center gap-1.5 font-mono">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+              <span>All systems operational</span>
+            </div>
 
-          </a> */}
-          <a href="https://github.com/360parminder" className={cn('text-neutral-600', 'dark:text-neutral-400', 'hover:text-neutral-900', 'dark:hover:text-white', 'transition-colors')} aria-label="GitHub">
-            <GithubIcon size={20} strokeWidth={2} />
-          </a>
-        </div>
-
-        {/* Copyright */}
-        <div className={cn('text-sm', 'text-neutral-500', 'dark:text-neutral-500', 'font-medium')}>
-          © Copyright {new Date().getFullYear()}, All Rights Reserved
+            <div className="flex items-center gap-3.5">
+              <a
+                href="https://x.com/360parminder"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="X"
+                className="hover:text-[#0E36A8] dark:hover:text-sky-400 transition-colors"
+              >
+                <Twitter size={14} />
+              </a>
+              <a
+                href="https://github.com/360Parminder/Rajdoot"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub"
+                className="hover:text-slate-900 dark:hover:text-white transition-colors"
+              >
+                <Github size={14} />
+              </a>
+              <a
+                href="https://www.linkedin.com/in/360parminder/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+                className="hover:text-[#0E36A8] dark:hover:text-sky-400 transition-colors"
+              >
+                <Linkedin size={14} />
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </footer>

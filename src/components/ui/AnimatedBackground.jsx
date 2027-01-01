@@ -6,12 +6,12 @@ const AnimatedBackground = ({ children, className = "" }) => {
   const animationRef = useRef(null);
   const dots = useRef([]);
 
-  // Color palette for the particles
+  // Color palette for the particles: Subtle Cobalt & Sky Blue for Light Mode
   const colors = [
-    'rgba(43, 90, 251, 1)',  // Blue  
-    'rgba(150, 23, 250, 1)', // Purple 
-    'rgba(115, 66, 250, 1)', // Indigo
-       
+    'rgba(22, 66, 184, 0.22)',   // Royal Cobalt
+    'rgba(14, 165, 233, 0.25)',  // Sky-500
+    'rgba(37, 99, 235, 0.18)',   // Blue-600
+    'rgba(56, 189, 248, 0.28)',  // Sky-400
   ];
 
   useEffect(() => {
@@ -122,7 +122,7 @@ const AnimatedBackground = ({ children, className = "" }) => {
     <div 
       ref={containerRef}
       className={`w-full relative overflow-hidden ${className}`}
-      style={{ background: 'black', color: 'white' }}
+      style={{ background: '#F5F7FB', color: '#0f172a' }}
     >
       <canvas 
         ref={canvasRef} 

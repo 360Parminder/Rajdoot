@@ -57,26 +57,28 @@ const ResetPassword = () => {
     ];
 
     return (
-        <div className="min-h-screen flex items-center justify-center px-4 bg-white dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100 mt-16">
+        <div className="min-h-screen flex items-center justify-center px-4 bg-[#F5F7FB] dark:bg-[#050C20] text-slate-900 dark:text-slate-100 transition-colors duration-300 py-20">
             <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5 }}
-                className="max-w-md w-full bg-neutral-100 dark:bg-neutral-800/50 backdrop-blur-sm rounded-2xl p-8 border border-neutral-300 dark:border-neutral-700 shadow-xl"
+                className="max-w-md w-full bg-white/90 dark:bg-[#070c18] backdrop-blur-md rounded-3xl p-8 border border-slate-200 dark:border-slate-800 shadow-xl relative overflow-hidden"
             >
+                <div className="absolute -top-24 -right-24 w-60 h-60 bg-sky-500/10 rounded-full blur-3xl pointer-events-none" />
+
                 <Link 
                     to="/login" 
-                    className="inline-flex items-center text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100 mb-6 transition-colors"
+                    className="inline-flex items-center text-slate-500 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-400 mb-6 transition-colors text-sm font-medium"
                 >
                     <ArrowLeft01Icon className="w-4 h-4 mr-2" />
                     Back to Login
                 </Link>
 
                 <div className="text-center mb-6">
-                    <h1 className="text-3xl font-bold bg-gradient-to-r from-blue-500 to-purple-500 text-transparent bg-clip-text mb-2">
+                    <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white mb-2">
                         Reset Password
                     </h1>
-                    <p className="text-neutral-600 dark:text-neutral-400">
+                    <p className="text-sm text-slate-600 dark:text-slate-400">
                         Create a new password for your account
                     </p>
                 </div>
@@ -85,10 +87,10 @@ const ResetPassword = () => {
                     <motion.div
                         initial={{ opacity: 0, y: -10 }}
                         animate={{ opacity: 1, y: 0 }}
-                        className={`px-4 py-3 rounded-lg mb-6 text-sm ${
+                        className={`px-4 py-3 rounded-xl mb-6 text-sm ${
                             message.type === 'success' 
-                                ? 'bg-green-100 dark:bg-green-900/20 border border-green-300 dark:border-green-700 text-green-700 dark:text-green-300'
-                                : 'bg-red-100 dark:bg-red-900/20 border border-red-300 dark:border-red-700 text-red-700 dark:text-red-300'
+                                ? 'bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-300 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300'
+                                : 'bg-red-50 dark:bg-red-950/30 border border-red-300 dark:border-red-800 text-red-700 dark:text-red-300'
                         }`}
                     >
                         {message.text}
@@ -99,17 +101,17 @@ const ResetPassword = () => {
                     <motion.div
                         initial={{ opacity: 0, y: -10 }}
                         animate={{ opacity: 1, y: 0 }}
-                        className="bg-red-100 dark:bg-red-900/20 border border-red-300 dark:border-red-700 text-red-700 dark:text-red-300 px-4 py-3 rounded-lg mb-6 text-sm"
+                        className="bg-red-50 dark:bg-red-950/30 border border-red-300 dark:border-red-800 text-red-700 dark:text-red-300 px-4 py-3 rounded-xl mb-6 text-sm"
                     >
                         {passwordError}
                     </motion.div>
                 )}
 
-                <form onSubmit={handleSubmit} className="space-y-6">
+                <form onSubmit={handleSubmit} className="space-y-5">
                     <div>
-                        <label className="block text-neutral-700 dark:text-neutral-300 mb-2">New Password</label>
+                        <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">New Password</label>
                         <div className="relative">
-                            <LockIcon className="absolute left-4 top-1/2 transform -translate-y-1/2 text-neutral-500 dark:text-neutral-400 w-5 h-5" />
+                            <LockIcon className="absolute left-4 top-1/2 transform -translate-y-1/2 text-slate-400 w-5 h-5" />
                             <input
                                 type="password"
                                 value={password}
@@ -117,7 +119,7 @@ const ResetPassword = () => {
                                     setPassword(e.target.value);
                                     setPasswordError('');
                                 }}
-                                className="w-full bg-neutral-200 dark:bg-neutral-700/50 border border-neutral-300 dark:border-neutral-600 rounded-lg py-3 pl-12 pr-4 text-neutral-900 dark:text-neutral-100 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors"
+                                className="w-full bg-slate-50 dark:bg-[#0a1122] border border-slate-200 dark:border-slate-800 rounded-xl py-3 pl-12 pr-4 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500/30 focus:border-sky-500 transition-colors"
                                 placeholder="Enter new password"
                                 required
                                 autoComplete='new-password'
@@ -126,9 +128,9 @@ const ResetPassword = () => {
                     </div>
 
                     <div>
-                        <label className="block text-neutral-700 dark:text-neutral-300 mb-2">Confirm Password</label>
+                        <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Confirm Password</label>
                         <div className="relative">
-                            <LockIcon className="absolute left-4 top-1/2 transform -translate-y-1/2 text-neutral-500 dark:text-neutral-400 w-5 h-5" />
+                            <LockIcon className="absolute left-4 top-1/2 transform -translate-y-1/2 text-slate-400 w-5 h-5" />
                             <input
                                 type="password"
                                 value={confirmPassword}
@@ -136,7 +138,7 @@ const ResetPassword = () => {
                                     setConfirmPassword(e.target.value);
                                     setPasswordError('');
                                 }}
-                                className="w-full bg-neutral-200 dark:bg-neutral-700/50 border border-neutral-300 dark:border-neutral-600 rounded-lg py-3 pl-12 pr-4 text-neutral-900 dark:text-neutral-100 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors"
+                                className="w-full bg-slate-50 dark:bg-[#0a1122] border border-slate-200 dark:border-slate-800 rounded-xl py-3 pl-12 pr-4 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500/30 focus:border-sky-500 transition-colors"
                                 placeholder="Confirm new password"
                                 required
                                 autoComplete='new-password'
@@ -145,8 +147,8 @@ const ResetPassword = () => {
                     </div>
 
                     {/* Password Requirements */}
-                    <div className="bg-neutral-200 dark:bg-neutral-700/30 rounded-lg p-4 border border-neutral-300 dark:border-neutral-600">
-                        <h3 className="text-sm font-medium text-neutral-700 dark:text-neutral-300 mb-3">
+                    <div className="bg-slate-50 dark:bg-[#0a1122] rounded-xl p-4 border border-slate-200 dark:border-slate-800">
+                        <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-3">
                             Password Requirements:
                         </h3>
                         <ul className="space-y-2">
@@ -154,12 +156,12 @@ const ResetPassword = () => {
                                 <li key={req.id} className="flex items-center">
                                     <div className={`w-5 h-5 rounded-full flex items-center justify-center mr-3 ${
                                         req.met 
-                                            ? 'bg-green-500 text-white' 
-                                            : 'bg-neutral-300 dark:bg-neutral-600 text-transparent'
+                                            ? 'bg-emerald-500 text-white' 
+                                            : 'bg-slate-200 dark:bg-slate-700 text-transparent'
                                     }`}>
                                         <Tick01Icon className="w-3 h-3" />
                                     </div>
-                                    <span className={`text-sm ${req.met ? 'text-green-600 dark:text-green-400' : 'text-neutral-600 dark:text-neutral-400'}`}>
+                                    <span className={`text-xs ${req.met ? 'text-emerald-600 dark:text-emerald-400 font-medium' : 'text-slate-500 dark:text-slate-400'}`}>
                                         {req.text}
                                     </span>
                                 </li>
@@ -168,11 +170,11 @@ const ResetPassword = () => {
                     </div>
 
                     <motion.button
-                        whileHover={{ scale: 1.02 }}
-                        whileTap={{ scale: 0.98 }}
+                        whileHover={{ scale: 1.01 }}
+                        whileTap={{ scale: 0.99 }}
                         type="submit"
                         disabled={loading}
-                        className="w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-lg py-3 font-semibold hover:shadow-lg hover:shadow-blue-500/20 transition-shadow disabled:opacity-50 disabled:cursor-not-allowed"
+                        className="w-full bg-gradient-to-r from-sky-500 to-sky-600 hover:from-sky-400 hover:to-sky-500 text-white rounded-xl py-3 font-semibold shadow-xs hover:shadow-sky-500/25 transition-all text-sm disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                         {loading ? (
                             <div className="flex items-center justify-center">
