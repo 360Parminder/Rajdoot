@@ -1,20 +1,20 @@
 <svg width="512" height="512" viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <linearGradient id="grad1" x1="0" y1="0" x2="256" y2="256" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#7C2D12"/>
-      <stop offset="100%" stop-color="#B34210"/>
+      <stop offset="0%" stop-color="#0A2268"/>
+      <stop offset="100%" stop-color="#0E38AC"/>
     </linearGradient>
     <linearGradient id="grad2" x1="512" y1="0" x2="768" y2="256" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#B3430F"/>
-      <stop offset="100%" stop-color="#EA580C"/>
+      <stop offset="0%" stop-color="#0E38AC"/>
+      <stop offset="100%" stop-color="#1642B8"/>
     </linearGradient>
     <linearGradient id="grad3" x1="0" y1="512" x2="256" y2="768" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#B3430F"/>
-      <stop offset="100%" stop-color="#EA580C"/>
+      <stop offset="0%" stop-color="#0E38AC"/>
+      <stop offset="100%" stop-color="#1642B8"/>
     </linearGradient>
     <linearGradient id="grad4" x1="512" y1="512" x2="768" y2="768" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#EA580C"/>
-      <stop offset="100%" stop-color="#F3965B"/>
+      <stop offset="0%" stop-color="#1642B8"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
     </linearGradient>
   </defs>
   <path d="M0 0 H512 L0 512 Z" fill="url(#grad1)"/>
